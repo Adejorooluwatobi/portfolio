@@ -34,7 +34,7 @@
                 </div>
                 <div class="flex flex-col min-w-0">
                     <span id="header-brand-name" class="font-headline-sm text-text-primary leading-tight font-semibold text-sm sm:text-base truncate">Oluwatobi Adejoro</span>
-                    <span id="header-primary-title" class="font-code-sm text-text-muted leading-tight text-[11px] sm:text-xs truncate">Software Engineer</span>
+                    <span id="header-primary-title" class="font-code-sm text-text-muted leading-tight text-[11px] sm:text-xs truncate">Senior Software Engineer</span>
                 </div>
             </a>
             <div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-border-subtle flex-shrink-0">
@@ -57,7 +57,7 @@
             <button type="button" class="theme-toggle-btn w-9 h-9 rounded-lg bg-surface-container-high/70 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
                 <span class="material-symbols-outlined theme-icon text-[19px] sm:text-[20px]">light_mode</span>
             </button>
-            <a class="hidden sm:flex w-9 h-9 rounded-lg bg-surface-container-high/70 items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" href="https://github.com" rel="noopener noreferrer" target="_blank" title="GitHub">
+            <a class="hidden sm:flex w-9 h-9 rounded-lg bg-surface-container-high/70 items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" href="https://github.com/Adejorooluwatobi" rel="noopener noreferrer" target="_blank" title="GitHub">
                 <span class="material-symbols-outlined text-[20px]">code</span>
             </a>
             <a class="hidden sm:flex w-9 h-9 rounded-lg bg-surface-container-high/70 items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" href="https://www.linkedin.com/in/adejoro-oluwatobi-6009411b5/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
@@ -114,7 +114,7 @@
     </div>
     <div class="pt-6 border-t border-border-subtle space-y-3">
         <div class="grid grid-cols-2 gap-2">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-surface-container-high text-text-primary text-xs font-semibold flex items-center justify-center gap-2 border border-border-subtle hover:bg-surface-container-highest transition-colors">
+            <a href="https://github.com/Adejorooluwatobi" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-surface-container-high text-text-primary text-xs font-semibold flex items-center justify-center gap-2 border border-border-subtle hover:bg-surface-container-highest transition-colors">
                 <span class="material-symbols-outlined text-[18px]">code</span>
                 <span>GitHub</span>
             </a>
@@ -134,7 +134,7 @@
             <span class="material-symbols-outlined text-[18px]">download</span>
             <span>Download CV</span>
         </a>
-        <button onclick="copyEmailToClipboard('Adejorotgold1@yahoo.com')" class="w-full py-2 px-4 rounded-lg bg-surface-container-high text-text-secondary hover:text-text-primary font-code-sm text-xs flex items-center justify-center gap-2">
+        <button onclick="copyEmailToClipboard('adejorotgold1@yahoo.com')" class="w-full py-2 px-4 rounded-lg bg-surface-container-high text-text-secondary hover:text-text-primary font-code-sm text-xs flex items-center justify-center gap-2">
             <span class="material-symbols-outlined text-[16px]">content_copy</span>
             <span>Copy Email Address</span>
         </button>
@@ -150,10 +150,10 @@
                 <span class="text-text-muted text-xs">•</span>
                 <span class="text-on-surface text-xs font-medium">© 2026 Oluwatobi Adejoro. All rights reserved.</span>
             </div>
-            <p class="font-code-sm text-xs text-text-muted">Engineered with modern web standards, strict typing & high performance.</p>
+            <p class="font-code-sm text-xs text-text-muted">Full-Stack, Distributed Systems & Applied AI — Engineered for scale & resilience.</p>
         </div>
         <div class="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3 w-full md:w-auto">
-            <a class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-xs border border-border-subtle" href="https://github.com" rel="noopener noreferrer" target="_blank">
+            <a class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-xs border border-border-subtle" href="https://github.com/Adejorooluwatobi" rel="noopener noreferrer" target="_blank">
                 <span class="material-symbols-outlined text-[16px]">terminal</span>
                 <span>GitHub</span>
             </a>
@@ -165,9 +165,9 @@
                 <span class="font-code-sm text-xs font-bold">𝕏</span>
                 <span>Twitter</span>
             </a>
-            <button onclick="copyEmailToClipboard('Adejorotgold1@yahoo.com')" class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-xs border border-border-subtle" title="Click to copy email">
+            <button onclick="copyEmailToClipboard('adejorotgold1@yahoo.com')" class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-xs border border-border-subtle" title="Click to copy email">
                 <span class="material-symbols-outlined text-[16px]">content_copy</span>
-                <span class="truncate max-w-[170px] sm:max-w-none">Adejorotgold1@yahoo.com</span>
+                <span class="truncate max-w-[170px] sm:max-w-none">adejorotgold1@yahoo.com</span>
             </button>
         </div>
     </div>
@@ -383,7 +383,7 @@
                     el.textContent = nav.fullName;
                 });
                 const currentTitle = document.title;
-                const rolePart = currentTitle.includes('—') ? currentTitle.split('—')[1] : (nav.primaryTitle || 'Senior Fullstack Software Engineer');
+                const rolePart = currentTitle.includes('—') ? currentTitle.split('—')[1] : (nav.primaryTitle || 'Senior Software Engineer');
                 document.title = `${nav.fullName} — ${rolePart.trim()}`;
             }
             if (nav.primaryTitle) {

@@ -140,7 +140,7 @@ window.showToast = function(message) {
     }, 3200);
 };
 
-window.copyEmailToClipboard = function(email = 'Adejorotgold1@yahoo.com') {
+window.copyEmailToClipboard = function(email = 'adejorotgold1@yahoo.com') {
     if (navigator.clipboard) {
         navigator.clipboard.writeText(email).then(() => {
             showToast(`Copied ${email} to clipboard!`);
@@ -298,7 +298,7 @@ function initContactForm() {
                     <span class="material-symbols-outlined text-[22px] shrink-0 text-error">error</span>
                     <div>
                         <div class="font-semibold text-text-primary">Failed to dispatch message</div>
-                        <div class="text-text-secondary">Please email me directly at <a href="mailto:Adejorotgold1@yahoo.com" class="underline text-primary">Adejorotgold1@yahoo.com</a>.</div>
+                        <div class="text-text-secondary">Please email me directly at <a href="mailto:adejorotgold1@yahoo.com" class="underline text-primary">adejorotgold1@yahoo.com</a>.</div>
                     </div>
                 `;
                 statusBox.classList.remove('hidden');
@@ -1331,7 +1331,7 @@ async function hydrateHomePage() {
                 if (brandEl) brandEl.textContent = profile.fullName;
 
                 const currentTitle = document.title;
-                const rolePart = currentTitle.includes('—') ? currentTitle.split('—')[1] : (profile.primaryTitle || 'Senior Fullstack Software Engineer');
+                const rolePart = currentTitle.includes('—') ? currentTitle.split('—')[1] : (profile.primaryTitle || 'Senior Software Engineer');
                 document.title = `${profile.fullName} — ${rolePart.trim()}`;
             }
             if (profile.primaryTitle) {
