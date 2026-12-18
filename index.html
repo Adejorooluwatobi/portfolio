@@ -109,11 +109,11 @@
                     </div>
 
                     <div class="flex flex-wrap xl:flex-nowrap items-center gap-2 pt-1">
-                        <a href="portfolio" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+                        <a id="hero-primary-cta" href="portfolio" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
                             <span>Selected Works</span>
                             <span aria-hidden="true">→</span>
                         </a>
-                        <a href="resume" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container text-text-primary border border-border-subtle hover:border-border-strong font-headline-sm text-xs font-medium transition-colors whitespace-nowrap">
+                        <a id="hero-secondary-cta" href="resume" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container text-text-primary border border-border-subtle hover:border-border-strong font-headline-sm text-xs font-medium transition-colors whitespace-nowrap">
                             <span>Resume</span>
                         </a>
                         <div class="flex items-center gap-1.5 pl-0.5 font-code-sm text-[11px] text-text-muted whitespace-nowrap">
@@ -325,68 +325,159 @@
                     </div>
                 </div>
 
-                <!-- Bottom-Right Tile (6 cols): Core Capabilities (Flush 2x2 Matrix, 2-in-a-row on Mobile & Desktop) -->
+                <!-- Bottom-Right Tile (6 cols): Core Capabilities (Clickable Flush 2x2 Matrix) -->
                 <div class="lg:col-span-6 machined-tile rounded-2xl overflow-hidden flex flex-col">
                     <div class="px-5 sm:px-6 py-4 border-b border-border-subtle flex items-center justify-between gap-2">
                         <h2 class="font-code-sm text-xs text-text-primary font-semibold uppercase tracking-widest">Core Capabilities</h2>
-                        <span class="font-code-sm text-[11px] text-text-muted px-2.5 py-0.5 rounded bg-surface-container border border-border-subtle">[ PRODUCTION STACK ]</span>
+                        <span class="font-code-sm text-[11px] text-text-muted px-2.5 py-0.5 rounded bg-surface-container border border-border-subtle">[ CLICK TO INSPECT ]</span>
                     </div>
 
                     <div id="competencies-container" class="grid grid-cols-2 flex-1">
                         <!-- Cell 1 -->
-                        <div class="p-4 sm:p-5 border-r border-b border-border-subtle flex flex-col justify-between">
-                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Backend &amp; APIs</h3>
+                        <button type="button" onclick="openCompetencyModal(0)" class="p-4 sm:p-5 border-r border-b border-border-subtle flex flex-col justify-between text-left hover:bg-surface-container/50 transition-colors group">
+                            <div class="w-full">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-wider truncate">01 // BACKEND</span>
+                                    <span class="font-code-sm text-[11px] text-text-muted group-hover:text-primary transition-colors flex-shrink-0">↗</span>
+                                </div>
+                                <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold group-hover:text-primary transition-colors mb-3">Backend &amp; Distributed Systems</h3>
+                            </div>
                             <div class="flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">.NET 10</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">ASP.NET Core</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">NestJS</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">FastAPI</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">gRPC</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">PostgreSQL</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RabbitMQ</span>
                             </div>
-                        </div>
+                        </button>
 
                         <!-- Cell 2 -->
-                        <div class="p-4 sm:p-5 border-b border-border-subtle flex flex-col justify-between">
-                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Applied AI &amp; RAG</h3>
+                        <button type="button" onclick="openCompetencyModal(1)" class="p-4 sm:p-5 border-b border-border-subtle flex flex-col justify-between text-left hover:bg-surface-container/50 transition-colors group">
+                            <div class="w-full">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-wider truncate">02 // APPLIED AI</span>
+                                    <span class="font-code-sm text-[11px] text-text-muted group-hover:text-primary transition-colors flex-shrink-0">↗</span>
+                                </div>
+                                <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold group-hover:text-primary transition-colors mb-3">Applied AI &amp; Document Tech</h3>
+                            </div>
                             <div class="flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RAG</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RAG Search</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">LLM APIs</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">OCR / Tesseract</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">LibreOffice</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure AI</span>
                             </div>
-                        </div>
+                        </button>
 
                         <!-- Cell 3 -->
-                        <div class="p-4 sm:p-5 border-r border-border-subtle flex flex-col justify-between">
-                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Full-Stack UI</h3>
+                        <button type="button" onclick="openCompetencyModal(2)" class="p-4 sm:p-5 border-r border-border-subtle flex flex-col justify-between text-left hover:bg-surface-container/50 transition-colors group">
+                            <div class="w-full">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-wider truncate">03 // FRONTEND</span>
+                                    <span class="font-code-sm text-[11px] text-text-muted group-hover:text-primary transition-colors flex-shrink-0">↗</span>
+                                </div>
+                                <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold group-hover:text-primary transition-colors mb-3">Full-Stack &amp; Frontend UI</h3>
+                            </div>
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Angular</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">React</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Next.js</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">TypeScript</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">React / Next.js</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Tailwind CSS</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">TypeScript</span>
                             </div>
-                        </div>
+                        </button>
 
                         <!-- Cell 4 -->
-                        <div class="p-4 sm:p-5 flex flex-col justify-between">
-                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Cloud &amp; Security</h3>
+                        <button type="button" onclick="openCompetencyModal(3)" class="p-4 sm:p-5 flex flex-col justify-between text-left hover:bg-surface-container/50 transition-colors group">
+                            <div class="w-full">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-wider truncate">04 // CLOUD &amp; SEC</span>
+                                    <span class="font-code-sm text-[11px] text-text-muted group-hover:text-primary transition-colors flex-shrink-0">↗</span>
+                                </div>
+                                <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold group-hover:text-primary transition-colors mb-3">Cloud, DevOps &amp; Security</h3>
+                            </div>
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure / GCP</span>
                                 <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Docker &amp; K8s</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Keycloak</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Cloudflare</span>
-                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Redis</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Keycloak IAM</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Cloudflare WAF</span>
                             </div>
-                        </div>
+                        </button>
                     </div>
                 </div>
 
             </section>
 
+            <!-- ROW 3: Engineering Philosophy & Architecture Principles Bento Tile -->
+            <section class="machined-tile rounded-2xl overflow-hidden">
+                <!-- Header Strip -->
+                <div class="px-5 sm:px-6 py-4 border-b border-border-subtle flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-code-sm text-xs text-text-primary font-semibold uppercase tracking-widest">Engineering Philosophy</h2>
+                    <div class="flex items-center gap-2 font-code-sm text-[11px] text-text-muted px-2.5 py-0.5 rounded bg-surface-container border border-border-subtle">
+                        <span id="metric-years-experience" class="text-text-primary font-semibold">7+ <span class="text-text-muted font-normal">Yrs</span></span>
+                        <span class="opacity-40">·</span>
+                        <span id="metric-projects-completed" class="text-text-primary font-semibold">20+ <span class="text-text-muted font-normal">Systems</span></span>
+                    </div>
+                </div>
+
+                <!-- 2-Column Flush Hairline Philosophy Write-ups -->
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border-subtle">
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+                            <span class="font-code-sm text-[11px] text-text-muted uppercase tracking-wider font-medium">01 // Product &amp; Frontend Delivery</span>
+                        </div>
+                        <p id="hero-bio-frontend" class="font-body-md text-xs sm:text-sm text-text-secondary leading-relaxed">
+                            Proven track record leading engineering teams and shipping multi-tenant <strong class="font-bold text-text-primary">SaaS, legal-tech, fintech, and e-commerce</strong> platforms from architectural design to cloud production—paired with responsive <strong class="font-bold text-text-primary">Angular</strong>, <strong class="font-bold text-text-primary">React</strong>, and <strong class="font-bold text-text-primary">Next.js</strong> frontends.
+                        </p>
+                    </div>
+
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tertiary flex-shrink-0"></span>
+                            <span class="font-code-sm text-[11px] text-text-muted uppercase tracking-wider font-medium">02 // Backend, Cloud &amp; Applied AI</span>
+                        </div>
+                        <p id="hero-bio-backend" class="font-body-md text-xs sm:text-sm text-text-secondary leading-relaxed">
+                            Combines <strong class="font-bold text-text-primary">Clean Architecture &amp; DDD</strong>, asynchronous messaging (<strong class="font-bold text-text-primary">RabbitMQ</strong>), distributed caching (<strong class="font-bold text-text-primary">Redis</strong>), and enterprise security (<strong class="font-bold text-text-primary">Keycloak IAM, Cloudflare WAF</strong>) with applied AI workflows (<strong class="font-bold text-text-primary">RAG, LLM orchestration, OCR pipelines</strong>) on Azure, GCP, and AWS.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom 3-Column Flush Architecture Principles Strip -->
+                <div id="philosophy-cards-container" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-subtle border-t border-border-subtle bg-surface-container-low">
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-[18px] text-primary">architecture</span>
+                            <h3 class="font-headline-sm text-sm text-text-primary font-semibold">Clean Architecture &amp; DDD</h3>
+                        </div>
+                        <p class="font-body-sm text-xs text-text-secondary leading-relaxed">Modular domain boundaries, SOLID design, and maintainable multi-tenant services built to scale cleanly across teams.</p>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+                            <h3 class="font-headline-sm text-sm text-text-primary font-semibold">Benchmark-Verified Throughput</h3>
+                        </div>
+                        <p class="font-body-sm text-xs text-text-secondary leading-relaxed">Sub-100ms API latency backed by Redis caching, RabbitMQ async pipelines, and k6 load testing with zero 5xx errors.</p>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+                            <h3 class="font-headline-sm text-sm text-text-primary font-semibold">Zero-Trust Cloud Security</h3>
+                        </div>
+                        <p class="font-body-sm text-xs text-text-secondary leading-relaxed">Defense-in-depth multi-tenant RBAC with Keycloak IAM, Cloudflare WAF, per-user rate-limiting, and containerized CI/CD.</p>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </main>
+
+    <!-- Core Capability ("What I Do") Detail Modal -->
+    <div id="competency-detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeCompetencyModal()">
+        <div id="competency-modal-card" class="relative machined-tile rounded-2xl p-6 sm:p-7 max-w-lg w-full transform scale-95 transition-transform duration-300">
+            <button type="button" onclick="closeCompetencyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-border-subtle" aria-label="Close Capability Details">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+            <div id="competency-modal-content"></div>
+        </div>
+    </div>
 
     <!-- Developer Avatar Lightbox Modal -->
     <div id="avatar-lightbox-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeAvatarModal()">
