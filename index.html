@@ -7,11 +7,11 @@
     <meta name="description" content="Portfolio of Oluwatobi Adejoro, Senior Software Engineer specializing in end-to-end system architecture, high-throughput backend services, and AI-enabled web applications across C# (.NET 8/10, ASP.NET Core), Node.js (NestJS, Express), Python (FastAPI), Angular, and React."/>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
     <link rel="alternate icon" type="image/png" href="assets/img/favicon.png"/>
-    
+
     <!-- Google Fonts & Material Symbols -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
-    
+
     <!-- Theme Stylesheet & Anti-flicker Init -->
     <link rel="stylesheet" href="assets/css/theme.css"/>
     <script>
@@ -22,7 +22,7 @@
         }
     </script>
 
-    <!-- Tailwind CSS with custom theme config matching design reference -->
+    <!-- Tailwind CSS with Machined Bento Design Tokens -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
     tailwind.config = {
@@ -49,14 +49,15 @@
                     "tertiary": "var(--color-tertiary)",
                     "tertiary-container": "var(--color-tertiary-container)",
                     "border-subtle": "var(--color-border-subtle)",
+                    "border-strong": "var(--color-border-strong)",
                     "border-accent": "var(--color-border-accent)",
                     "error": "var(--color-error)"
                 },
                 fontFamily: {
-                    "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
-                    "headline-md": ["Plus Jakarta Sans", "sans-serif"],
-                    "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
-                    "display-hero": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-lg": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                    "headline-md": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                    "headline-sm": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                    "display-hero": ["Plus Jakarta Sans", "Inter", "sans-serif"],
                     "body-lg": ["Inter", "sans-serif"],
                     "body-md": ["Inter", "sans-serif"],
                     "body-sm": ["Inter", "sans-serif"],
@@ -72,312 +73,345 @@
         @layer base {
             html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
             ::-webkit-scrollbar { width: 8px; }
-            ::-webkit-scrollbar-track { background: var(--color-surface-container-lowest); }
-            ::-webkit-scrollbar-thumb { background: var(--color-surface-container-high); border-radius: 4px; }
-            ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+            ::-webkit-scrollbar-track { background: var(--color-surface); }
+            ::-webkit-scrollbar-thumb { background: var(--color-surface-container-highest); border-radius: 4px; }
+            ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary selection:text-on-primary-container">
 
-    <!-- Centralized Persistent Header & Mobile Drawer -->
+    <!-- Centralized Persistent Machined Header & Mobile Drawer -->
     <div id="site-header"></div>
 
-    <!-- Main Page Content -->
-    <main class="w-full pt-28 pb-20 flex-grow">
-        <div class="relative w-full overflow-hidden">
-            
-            <!-- Ambient Violet & Cyan Background Glow -->
-            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-primary-container/15 rounded-full blur-[140px] pointer-events-none"></div>
-            <div class="absolute top-96 right-10 w-[450px] h-[280px] bg-tertiary-container/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Main Machined Hardware Bento Workspace -->
+    <main class="w-full pt-[88px] sm:pt-[96px] pb-14 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
 
-            <!-- Hero Section -->
-            <section class="max-w-7xl mx-auto px-6 lg:px-12 pt-4 pb-12 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    
-                    <!-- Left: Real Developer Identity Card -->
-                    <div class="lg:col-span-4 w-full">
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-2xl border border-border-subtle shadow-2xl flex flex-col items-center text-center relative overflow-hidden group">
-                            <div class="absolute inset-0 bg-gradient-to-b from-primary-container/10 via-transparent to-transparent pointer-events-none"></div>
-                            
-                            <!-- Avatar Frame with Ambient Violet Ring & Zoom Lightbox -->
-                            <div class="relative mb-5 mt-2 cursor-pointer group/avatar" onclick="openAvatarModal()" title="Click to view full portrait">
-                                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden p-1 bg-gradient-to-tr from-primary-container via-surface-container-high to-secondary shadow-xl flex items-center justify-center relative transition-transform duration-300 group-hover/avatar:scale-[1.03]">
-                                    <img id="hero-avatar" class="w-full h-full object-cover rounded-xl transition-all duration-300" src="" alt="Developer Photo" style="display: none;" onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback')?.style.setProperty('display', 'flex', 'important');"/>
-                                    <div id="hero-avatar-fallback" class="w-full h-full rounded-xl bg-gradient-to-br from-primary/30 via-surface-container-highest to-secondary/30 flex items-center justify-center text-text-primary text-3xl font-extrabold tracking-wider select-none">
-                                        OA
-                                    </div>
-                                    <!-- Zoom hover indicator overlay -->
-                                    <div class="absolute inset-0 bg-surface-scrim/30 opacity-0 group-hover/avatar:opacity-100 transition-opacity duration-200 rounded-xl flex items-center justify-center pointer-events-none">
-                                        <span class="p-2.5 rounded-full bg-surface-container-lowest/80 text-primary border border-primary/30 shadow-lg backdrop-blur-sm material-symbols-outlined text-[22px]">
-                                            zoom_in
-                                        </span>
-                                    </div>
-                                </div>
-                                <span class="absolute bottom-1 right-1 w-4 h-4 bg-secondary rounded-full ring-4 ring-surface" title="Currently Available for Opportunities"></span>
-                            </div>
+            <!-- ROW 1: 3-Column Bento — Hero | Centered Full-Bleed Portrait | Living System Architecture -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-                            <h1 id="hero-full-name" class="font-headline-md text-2xl text-text-primary font-bold mb-1">Oluwatobi Adejoro</h1>
-                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-border-subtle mb-4">
-                                <span id="hero-primary-title" class="font-code-sm text-xs text-primary font-semibold">Senior Software Engineer</span>
-                            </div>
+                <!-- Left Tile (5 cols): Identity, Statement & Direct Actions -->
+                <div class="lg:col-span-5 machined-tile machined-tile-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="status-pill inline-flex items-center gap-2 px-3 py-1 rounded-full mb-5 max-w-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+                            <span id="hero-badge-text" class="font-code-sm text-[11px] uppercase tracking-wider font-medium truncate">Senior Software Engineer // Applied AI</span>
+                        </div>
 
-                            <!-- Social Connectivity -->
-                            <div class="flex items-center justify-center gap-2 mb-6">
-                                <a class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle" href="https://github.com/Adejorooluwatobi" rel="noopener noreferrer" target="_blank" title="GitHub">
-                                    <span class="material-symbols-outlined text-[20px]">terminal</span>
-                                </a>
-                                <a class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle" href="https://www.linkedin.com/in/adejoro-oluwatobi-6009411b5/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
-                                    <span class="material-symbols-outlined text-[20px]">share</span>
-                                </a>
-                                <a class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle" href="https://x.com/tgold_adejoro" rel="noopener noreferrer" target="_blank" title="Twitter / X">
-                                    <span class="material-symbols-outlined text-[20px]">chat</span>
-                                </a>
-                                <button onclick="copyEmailToClipboard('adejorotgold1@yahoo.com')" class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle" title="Copy Email">
-                                    <span class="material-symbols-outlined text-[20px]">mail</span>
+                        <h1 id="hero-headline" class="font-headline-lg text-[28px] sm:text-[34px] xl:text-[38px] text-text-primary font-bold tracking-tight leading-[1.12] mb-4">
+                            Distributed Systems &amp; Applied AI Platforms.
+                        </h1>
+
+                        <p id="hero-bio-lead" class="font-body-md text-sm sm:text-[15px] text-text-secondary leading-relaxed mb-6">
+                            Architecting resilient, high-throughput distributed systems and applied AI document pipelines. Specialized in C# (.NET 8/10), NestJS, FastAPI, Angular, and React.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                        <a href="portfolio" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity">
+                            <span>Selected Works</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="resume" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container text-text-primary border border-border-subtle hover:border-border-strong font-headline-sm text-xs sm:text-sm font-medium transition-colors">
+                            <span>Resume</span>
+                        </a>
+                        <div class="flex items-center gap-2.5 pl-1 font-code-sm text-xs text-text-muted">
+                            <a href="https://github.com/Adejorooluwatobi" target="_blank" rel="noopener noreferrer" class="hover:text-text-primary transition-colors inline-flex items-center gap-0.5">
+                                <span>GitHub</span><span class="text-[11px]">↗</span>
+                            </a>
+                            <span class="opacity-40">·</span>
+                            <a href="https://www.linkedin.com/in/adejoro-oluwatobi-6009411b5/" target="_blank" rel="noopener noreferrer" class="hover:text-text-primary transition-colors inline-flex items-center gap-0.5">
+                                <span>LinkedIn</span><span class="text-[11px]">↗</span>
+                            </a>
+                            <span class="opacity-40">·</span>
+                            <button type="button" onclick="copyEmailToClipboard('adejorotgold1@yahoo.com')" class="hover:text-text-primary transition-colors inline-flex items-center gap-0.5" title="Copy Email Address">
+                                <span>Email</span><span class="text-[11px]">↗</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Tile (3 cols): Full-Bleed Portrait with Overlaid Bottom Location -->
+                <div class="lg:col-span-3 machined-tile machined-tile-hover rounded-2xl overflow-hidden relative min-h-[300px] sm:min-h-[340px] lg:min-h-0 group cursor-pointer bg-surface-container" onclick="openAvatarModal()" title="Click to view full portrait">
+                    <img id="hero-avatar" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro — Senior Software Engineer" onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback')?.style.setProperty('display', 'flex', 'important');"/>
+                    <div id="hero-avatar-fallback" style="display: none;" class="w-full h-full min-h-[300px] bg-surface-container flex items-center justify-center text-text-primary font-code-md text-4xl font-bold tracking-wider select-none">
+                        OA
+                    </div>
+
+                    <!-- Subtle Hover Zoom Cue -->
+                    <div class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-black/50 text-white border border-white/15 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <span class="material-symbols-outlined text-[16px]">zoom_in</span>
+                    </div>
+
+                    <!-- Overlaid Location Caption Inside Bottom Edge -->
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-10 pb-3.5 px-4 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] flex-shrink-0"></span>
+                        <span id="hero-developer-location" class="font-code-sm text-[11px] sm:text-xs text-white/95 tracking-tight truncate">Lagos, NG · Open to Global Remote</span>
+                    </div>
+                </div>
+
+                <!-- Right Tile (4 cols): LIVING INTERACTIVE SYSTEM ARCHITECTURE DISPLAY -->
+                <div id="arch-display-widget" class="lg:col-span-4 machined-tile rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <!-- Top Header Strip -->
+                    <div class="px-4 py-3 border-b border-border-subtle flex items-center justify-between gap-2">
+                        <span class="font-code-sm text-[11px] text-text-primary font-semibold uppercase tracking-widest">System Architecture</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="arch-burst-btn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container border border-border-subtle hover:border-border-accent text-text-secondary hover:text-primary font-code-sm text-[10px] font-medium transition-colors" title="Simulate k6 burst traffic across pipeline">
+                                <span class="material-symbols-outlined text-[12px]">bolt</span>
+                                <span>Burst</span>
+                            </button>
+                            <span class="inline-flex items-center gap-1.5 font-code-sm text-[10px] text-primary font-semibold uppercase tracking-wider">
+                                <span class="telemetry-dot animate-pulse"></span>
+                                <span>Live Telemetry</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Blueprint Schematic Canvas -->
+                    <div class="arch-grid-bg relative flex-1 px-4 py-5 flex flex-col justify-center">
+                        <!-- 2x2 Z-Flow Interactive Stage Nodes + Animated SVG Paths -->
+                        <div class="relative w-full max-w-[360px] mx-auto">
+                            <!-- Row A: API Gateway -> .NET / FastAPI -->
+                            <div class="grid grid-cols-[1fr_36px_1fr] items-center">
+                                <button type="button" data-arch-stage="gateway" class="arch-node rounded-xl px-2.5 py-2.5 text-left flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-tertiary flex-shrink-0">
+                                        <span class="material-symbols-outlined text-[16px]">shield</span>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block font-headline-sm text-[11px] sm:text-xs font-semibold text-text-primary leading-tight truncate">API Gateway</span>
+                                        <span class="block font-code-sm text-[10px] text-text-muted leading-tight truncate">Ingress · WAF</span>
+                                    </span>
+                                </button>
+
+                                <!-- Animated Horizontal Connector 1 -> 2 -->
+                                <svg class="w-full h-6 overflow-visible" viewBox="0 0 36 24" aria-hidden="true">
+                                    <line x1="0" y1="12" x2="32" y2="12" class="arch-flow-line"/>
+                                    <line x1="0" y1="12" x2="32" y2="12" class="arch-flow-stream stream-cyan"/>
+                                    <polygon points="30,8.5 36,12 30,15.5" fill="var(--arch-accent-cyan)"/>
+                                </svg>
+
+                                <button type="button" data-arch-stage="services" class="arch-node rounded-xl px-2.5 py-2.5 text-left flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-primary flex-shrink-0">
+                                        <span class="material-symbols-outlined text-[16px]">dns</span>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block font-headline-sm text-[11px] sm:text-xs font-semibold text-text-primary leading-tight truncate">.NET / FastAPI</span>
+                                        <span class="block font-code-sm text-[10px] text-text-muted leading-tight truncate">Core Services</span>
+                                    </span>
                                 </button>
                             </div>
 
-                            <!-- Personal Telemetry -->
-                            <div class="w-full bg-surface-container-lowest/80 rounded-xl p-4 text-left space-y-3 border border-border-subtle">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-code-sm text-text-muted flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">location_on</span> Base
-                                    </span>
-                                    <span id="hero-developer-location" class="font-code-sm text-text-primary font-medium">Lagos, Nigeria (Global Remote)</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-code-sm text-text-muted flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-secondary">verified</span> Status
-                                    </span>
-                                    <span id="hero-developer-status" class="font-code-sm text-secondary font-medium">Open to Offers</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-code-sm text-text-muted flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span> Response
-                                    </span>
-                                    <span id="hero-developer-response" class="font-code-sm text-text-primary">&lt; 24 Hours</span>
-                                </div>
+                            <!-- Z-Step Animated Connector: .NET / FastAPI (top-right) -> RabbitMQ (bottom-left) -->
+                            <div class="w-full h-9 relative">
+                                <svg class="w-full h-full overflow-visible" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M 282 0 L 282 14 Q 282 18 278 18 L 82 18 Q 78 18 78 22 L 78 32" class="arch-flow-line"/>
+                                    <path d="M 282 0 L 282 14 Q 282 18 278 18 L 82 18 Q 78 18 78 22 L 78 32" class="arch-flow-stream"/>
+                                    <polygon points="74.5,30 78,36 81.5,30" fill="var(--arch-accent-emerald)"/>
+                                </svg>
+                                <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-surface-card border border-border-subtle font-code-sm text-[9px] text-text-muted uppercase tracking-wider">
+                                    Async Queue
+                                </span>
                             </div>
 
-                            <!-- Direct Action -->
-                            <a class="mt-5 w-full py-2.5 px-4 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-sm font-semibold flex items-center justify-center gap-2 hover:bg-primary hover:text-surface transition-all shadow-lg" href="contact">
-                                <span class="material-symbols-outlined text-[18px]">send</span>
-                                <span>Initiate Collaboration</span>
-                            </a>
+                            <!-- Row B: RabbitMQ -> RAG Pipeline -->
+                            <div class="grid grid-cols-[1fr_36px_1fr] items-center">
+                                <button type="button" data-arch-stage="queue" class="arch-node rounded-xl px-2.5 py-2.5 text-left flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-primary flex-shrink-0">
+                                        <span class="material-symbols-outlined text-[16px]">hub</span>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block font-headline-sm text-[11px] sm:text-xs font-semibold text-text-primary leading-tight truncate">RabbitMQ</span>
+                                        <span class="block font-code-sm text-[10px] text-text-muted leading-tight truncate">Event Bus</span>
+                                    </span>
+                                </button>
+
+                                <!-- Animated Horizontal Connector 3 -> 4 -->
+                                <svg class="w-full h-6 overflow-visible" viewBox="0 0 36 24" aria-hidden="true">
+                                    <line x1="0" y1="12" x2="32" y2="12" class="arch-flow-line"/>
+                                    <line x1="0" y1="12" x2="32" y2="12" class="arch-flow-stream stream-cyan"/>
+                                    <polygon points="30,8.5 36,12 30,15.5" fill="var(--arch-accent-cyan)"/>
+                                </svg>
+
+                                <button type="button" data-arch-stage="rag" class="arch-node rounded-xl px-2.5 py-2.5 text-left flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-tertiary flex-shrink-0">
+                                        <span class="material-symbols-outlined text-[16px]">psychology</span>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block font-headline-sm text-[11px] sm:text-xs font-semibold text-text-primary leading-tight truncate">RAG Pipeline</span>
+                                        <span class="block font-code-sm text-[10px] text-text-muted leading-tight truncate">Applied AI / OCR</span>
+                                    </span>
+                                </button>
+                            </div>
                         </div>
 
-                        <!-- Micro Metrics -->
-                        <div class="grid grid-cols-2 gap-3 mt-4">
-                            <div class="bg-surface-card rounded-xl p-4 backdrop-blur-md border border-border-subtle">
-                                <span class="font-label-badge text-[11px] text-text-muted uppercase tracking-wider block mb-1">Tenure</span>
-                                <div id="metric-years-experience" class="font-display-hero text-2xl font-bold text-primary">7+ <span class="font-code-sm text-xs text-text-secondary font-normal">Years</span></div>
-                                <span class="font-code-sm text-xs text-text-secondary">Production Systems</span>
-                            </div>
-                            <div class="bg-surface-card rounded-xl p-4 backdrop-blur-md border border-border-subtle">
-                                <span class="font-label-badge text-[11px] text-text-muted uppercase tracking-wider block mb-1">Shipped</span>
-                                <div id="metric-projects-completed" class="font-display-hero text-2xl font-bold text-secondary">10+ <span class="font-code-sm text-xs text-text-secondary font-normal">Projects</span></div>
-                                <span class="font-code-sm text-xs text-text-secondary">SaaS, AI & Enterprise</span>
-                            </div>
+                        <div class="mt-3 flex items-center justify-between text-[10px] font-code-sm text-text-muted px-0.5">
+                            <span id="arch-stage-hint">Click any node to inspect stage</span>
+                            <button type="button" id="arch-reset-btn" class="hidden text-primary hover:underline">Reset All</button>
                         </div>
                     </div>
 
-                    <!-- Right: Developer Mission & Architectural Biography -->
-                    <div class="lg:col-span-8 space-y-6">
-                        <div class="bg-surface-card rounded-2xl p-8 lg:p-10 backdrop-blur-2xl border border-border-subtle shadow-2xl relative overflow-hidden">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-border-subtle mb-4">
-                                <span class="material-symbols-outlined text-primary text-[16px]">code_blocks</span>
-                                <span id="hero-badge-text" class="font-label-badge text-xs text-primary uppercase">Full-Stack • Distributed Systems • Applied AI</span>
-                            </div>
-
-                            <h2 id="hero-headline" class="font-headline-lg text-2xl sm:text-3xl lg:text-4xl text-text-primary font-bold mb-4 tracking-tight leading-snug">
-                                Architecting High-Throughput Systems & AI-Enabled Web Platforms
-                            </h2>
-
-                            <p id="hero-bio-lead" class="font-body-lg text-base sm:text-lg text-text-primary mb-5 leading-relaxed font-normal">
-                                Senior Software Engineer specializing in end-to-end system architecture, high-throughput backend services, and AI-enabled web applications across C# (.NET 8/10, ASP.NET Core), Node.js (NestJS, Express), and Python (FastAPI).
-                            </p>
-
-                            <div class="space-y-4 text-text-secondary font-body-md text-sm sm:text-base leading-relaxed">
-                                <p id="hero-bio-frontend">
-                                    Proven track record leading engineering teams and shipping multi-tenant <strong class="text-text-primary font-semibold">SaaS, legal-tech, fintech, and e-commerce</strong> platforms from architectural design to cloud production—paired with responsive <strong class="text-text-primary font-semibold">Angular</strong>, <strong class="text-text-primary font-semibold">React</strong>, and <strong class="text-text-primary font-semibold">Next.js</strong> frontends.
-                                </p>
-                                <p id="hero-bio-backend">
-                                    Combines <strong class="text-text-primary font-semibold">Clean Architecture &amp; DDD</strong>, asynchronous messaging (<strong class="text-text-primary font-semibold">RabbitMQ</strong>), distributed caching (<strong class="text-text-primary font-semibold">Redis</strong>), and enterprise security (<strong class="text-text-primary font-semibold">Keycloak IAM, Cloudflare WAF</strong>) with applied AI workflows (<strong class="text-text-primary font-semibold">RAG, LLM orchestration, OCR pipelines</strong>) on Azure, GCP, and AWS.
-                                </p>
-                            </div>
-
-                            <!-- Action Cluster -->
-                            <div class="flex flex-wrap items-center gap-3 pt-6 mt-2 border-t border-border-subtle">
-                                <a class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-sm font-semibold flex items-center gap-2 hover:bg-primary hover:text-surface transition-all shadow-md" href="portfolio">
-                                     <span class="material-symbols-outlined text-[20px]">layers</span>
-                                     <span>Explore Featured Works</span>
-                                 </a>
-                                 <a class="px-5 py-2.5 rounded-lg bg-surface-container-high text-text-primary hover:bg-surface-container-highest transition-colors font-headline-sm text-sm font-medium flex items-center gap-2 border border-border-subtle" href="resume">
-                                     <span class="material-symbols-outlined text-[20px]">terminal</span>
-                                     <span>Inspect Tech Stack</span>
-                                 </a>
-                                 <a class="px-5 py-2.5 rounded-lg bg-surface-container-low text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-colors font-headline-sm text-sm font-medium flex items-center gap-2 border border-border-subtle" href="resume#experience">
-                                     <span class="material-symbols-outlined text-[20px]">history_edu</span>
-                                     <span>Track Record</span>
-                                 </a>
-                            </div>
+                    <!-- Bottom Live Telemetry Readout & Trace Console -->
+                    <div class="px-4 py-3 border-t border-border-subtle bg-surface-container-low space-y-1.5">
+                        <div id="arch-telemetry-readout" class="px-3 py-1.5 rounded-lg bg-surface-container border border-border-subtle font-code-sm text-[11px] text-text-secondary flex items-center justify-center gap-2 flex-wrap text-center">
+                            <span><strong class="text-primary font-semibold">15–85ms</strong> median</span>
+                            <span class="opacity-40">·</span>
+                            <span><strong class="text-primary font-semibold">80–90</strong> req/s</span>
+                            <span class="opacity-40">·</span>
+                            <span><strong class="text-primary font-semibold">0</strong> 5xx</span>
                         </div>
-
-                        <!-- Architecture & Code Philosophy Badges -->
-                        <div id="philosophy-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div class="bg-surface-card rounded-xl p-5 border border-border-subtle shadow-sm hover:border-primary/40 transition-colors">
-                                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-3">
-                                    <span class="material-symbols-outlined text-[22px]">speed</span>
-                                </div>
-                                <h3 class="font-headline-sm text-base text-text-primary font-semibold mb-1">High-Throughput &amp; Caching</h3>
-                                <p class="font-body-sm text-xs text-text-muted leading-relaxed">15–85ms median execution, Redis caching, rate-limiting, RabbitMQ workers &amp; k6 load-tested resilience.</p>
-                            </div>
-                            <div class="bg-surface-card rounded-xl p-5 border border-border-subtle shadow-sm hover:border-secondary/40 transition-colors">
-                                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary mb-3">
-                                    <span class="material-symbols-outlined text-[22px]">security</span>
-                                </div>
-                                <h3 class="font-headline-sm text-base text-text-primary font-semibold mb-1">Enterprise Security &amp; DDD</h3>
-                                <p class="font-body-sm text-xs text-text-muted leading-relaxed">Clean Architecture, Domain-Driven Design, Keycloak SSO/IAM, Cloudflare WAF &amp; multi-tenant RBAC.</p>
-                            </div>
-                            <div class="bg-surface-card rounded-xl p-5 border border-border-subtle shadow-sm hover:border-tertiary/40 transition-colors">
-                                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary mb-3">
-                                    <span class="material-symbols-outlined text-[22px]">auto_awesome</span>
-                                </div>
-                                <h3 class="font-headline-sm text-base text-text-primary font-semibold mb-1">Applied AI &amp; Modern UI</h3>
-                                <p class="font-body-sm text-xs text-text-muted leading-relaxed">Production RAG search, LLM orchestration, OCR pipelines paired with responsive Angular &amp; React clients.</p>
-                            </div>
+                        <div class="flex items-center justify-between gap-2 font-code-sm text-[10px] text-text-muted px-0.5">
+                            <span id="arch-trace-ticker" class="truncate arch-trace-enter">POST /api/phil/draft → <span class="text-primary">200 OK</span> · 28ms</span>
+                            <span id="arch-trace-badge" class="flex-shrink-0 text-text-muted/80">k6 verified</span>
                         </div>
-
                     </div>
-
                 </div>
+
             </section>
 
-            <!-- What I Do (Core Competencies) -->
-            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-12 w-full">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-3 sm:gap-4">
-                    <div>
-                        <span class="font-label-badge text-[11px] sm:text-xs text-primary uppercase tracking-widest block mb-1.5 sm:mb-2 font-semibold">Core Competencies</span>
-                        <h2 class="font-headline-lg text-2xl sm:text-3xl text-text-primary font-bold">What I Do</h2>
+            <!-- ROW 2: 50/50 Bento — Track Record | Core Capabilities -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+                <!-- Bottom-Left Tile (6 cols): Track Record -->
+                <div class="lg:col-span-6 machined-tile rounded-2xl overflow-hidden flex flex-col">
+                    <div class="px-5 sm:px-6 py-4 border-b border-border-subtle flex items-center justify-between gap-2">
+                        <h2 class="font-code-sm text-xs text-text-primary font-semibold uppercase tracking-widest">Track Record</h2>
+                        <a href="resume" class="font-code-sm text-[11px] text-text-muted hover:text-text-primary px-2.5 py-0.5 rounded bg-surface-container border border-border-subtle transition-colors">[ 03 / LATEST ]</a>
                     </div>
-                    <p class="font-body-sm text-xs sm:text-sm text-text-muted max-w-md">
-                        Delivering high-throughput distributed backends, applied AI workflows, and resilient cloud-native full-stack platforms.
-                    </p>
+
+                    <div id="home-track-record-list" class="divide-y divide-border-subtle flex-1 flex flex-col justify-center">
+                        <!-- Role 1 -->
+                        <a href="resume#experience" class="px-5 sm:px-6 py-4 flex items-start justify-between gap-4 hover:bg-surface-container/50 transition-colors group">
+                            <div class="min-w-0">
+                                <h3 class="font-headline-sm text-sm text-text-primary font-semibold group-hover:text-primary transition-colors">
+                                    TOMA Legal <span class="text-text-muted font-normal">— Senior Backend &amp; Full-Stack Engineer</span>
+                                </h3>
+                                <p class="font-body-sm text-xs text-text-secondary mt-1 line-clamp-1">
+                                    PHiL Legal OCR &amp; .NET 10 platform · 15–85ms median APIs · Keycloak &amp; RabbitMQ
+                                </p>
+                            </div>
+                            <div class="text-right flex-shrink-0 font-code-sm text-[11px]">
+                                <div class="text-text-secondary">2026–Present</div>
+                                <div class="text-text-muted mt-0.5">Remote</div>
+                            </div>
+                        </a>
+
+                        <!-- Role 2 -->
+                        <a href="resume#experience" class="px-5 sm:px-6 py-4 flex items-start justify-between gap-4 hover:bg-surface-container/50 transition-colors group">
+                            <div class="min-w-0">
+                                <h3 class="font-headline-sm text-sm text-text-primary font-semibold group-hover:text-primary transition-colors">
+                                    Afridam AI <span class="text-text-muted font-normal">— Backend Lead Engineer</span>
+                                </h3>
+                                <p class="font-body-sm text-xs text-text-secondary mt-1 line-clamp-1">
+                                    Greenfield NestJS DDD &amp; resilient AI pipelines · WebSockets &amp; payments on GCP
+                                </p>
+                            </div>
+                            <div class="text-right flex-shrink-0 font-code-sm text-[11px]">
+                                <div class="text-text-secondary">2025–2026</div>
+                                <div class="text-text-muted mt-0.5">Remote</div>
+                            </div>
+                        </a>
+
+                        <!-- Role 3 -->
+                        <a href="resume#experience" class="px-5 sm:px-6 py-4 flex items-start justify-between gap-4 hover:bg-surface-container/50 transition-colors group">
+                            <div class="min-w-0">
+                                <h3 class="font-headline-sm text-sm text-text-primary font-semibold group-hover:text-primary transition-colors">
+                                    Cytech Consult <span class="text-text-muted font-normal">— Senior Full-Stack Engineer</span>
+                                </h3>
+                                <p class="font-body-sm text-xs text-text-secondary mt-1 line-clamp-1">
+                                    FastAPI digital wallet, Azure e-commerce &amp; 3PL logistics, Docker/K8s APIs
+                                </p>
+                            </div>
+                            <div class="text-right flex-shrink-0 font-code-sm text-[11px]">
+                                <div class="text-text-secondary">2020–Present</div>
+                                <div class="text-text-muted mt-0.5">Lagos · Remote</div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
 
-                <div id="competencies-container" class="grid grid-cols-2 gap-3 sm:gap-6">
-                    
-                    <!-- Card 1: Backend & Distributed Systems -->
-                    <div class="bg-surface-card rounded-2xl p-3.5 sm:p-6 md:p-8 backdrop-blur-xl border border-border-subtle relative overflow-hidden group hover:border-primary/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between mb-3 sm:mb-6">
-                                <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center border border-primary/20 flex-shrink-0">
-                                    <span class="material-symbols-outlined text-[20px] sm:text-[28px]">dns</span>
-                                </div>
-                                <span class="font-code-sm text-[10px] sm:text-xs text-text-muted truncate ml-1">01 // BACKEND</span>
-                            </div>
-                            <h3 class="font-headline-md text-sm sm:text-lg md:text-xl text-text-primary font-semibold mb-1.5 sm:mb-3 line-clamp-2 min-h-[2.2rem] sm:min-h-[2.8rem] flex items-center">Backend &amp; Distributed Systems</h3>
-                            <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
-                                Architecting high-throughput APIs and event-driven microservices in ASP.NET Core (.NET 8/10), NestJS, Express, and Python (FastAPI) with Clean Architecture, DDD, Redis caching, and RabbitMQ queues.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-1 sm:gap-2 mt-auto">
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">ASP.NET Core</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">NestJS</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">FastAPI</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">RabbitMQ</span>
-                        </div>
+                <!-- Bottom-Right Tile (6 cols): Core Capabilities (Flush 2x2 Matrix, 2-in-a-row on Mobile & Desktop) -->
+                <div class="lg:col-span-6 machined-tile rounded-2xl overflow-hidden flex flex-col">
+                    <div class="px-5 sm:px-6 py-4 border-b border-border-subtle flex items-center justify-between gap-2">
+                        <h2 class="font-code-sm text-xs text-text-primary font-semibold uppercase tracking-widest">Core Capabilities</h2>
+                        <span class="font-code-sm text-[11px] text-text-muted px-2.5 py-0.5 rounded bg-surface-container border border-border-subtle">[ PRODUCTION STACK ]</span>
                     </div>
 
-                    <!-- Card 2: Applied AI & Document Tech -->
-                    <div class="bg-surface-card rounded-2xl p-3.5 sm:p-6 md:p-8 backdrop-blur-xl border border-border-subtle relative overflow-hidden group hover:border-secondary/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between mb-3 sm:mb-6">
-                                <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center border border-secondary/20 flex-shrink-0">
-                                    <span class="material-symbols-outlined text-[20px] sm:text-[28px]">psychology</span>
-                                </div>
-                                <span class="font-code-sm text-[10px] sm:text-xs text-text-muted truncate ml-1">02 // APPLIED AI</span>
+                    <div id="competencies-container" class="grid grid-cols-2 flex-1">
+                        <!-- Cell 1 -->
+                        <div class="p-4 sm:p-5 border-r border-b border-border-subtle flex flex-col justify-between">
+                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Backend &amp; APIs</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">.NET 10</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">NestJS</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">FastAPI</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">gRPC</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">PostgreSQL</span>
                             </div>
-                            <h3 class="font-headline-md text-sm sm:text-lg md:text-xl text-text-primary font-semibold mb-1.5 sm:mb-3 line-clamp-2 min-h-[2.2rem] sm:min-h-[2.8rem] flex items-center">Applied AI &amp; Document Tech</h3>
-                            <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
-                                Engineering production Retrieval-Augmented Generation (RAG) search, resilient LLM API orchestration with retry/rate-limit handling, and asynchronous OCR &amp; document processing pipelines.
-                            </p>
                         </div>
-                        <div class="flex flex-wrap gap-1 sm:gap-2 mt-auto">
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">RAG Search</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">LLM APIs</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">OCR / Tesseract</span>
+
+                        <!-- Cell 2 -->
+                        <div class="p-4 sm:p-5 border-b border-border-subtle flex flex-col justify-between">
+                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Applied AI &amp; RAG</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RAG</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">LLM APIs</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">OCR / Tesseract</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">LibreOffice</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure AI</span>
+                            </div>
+                        </div>
+
+                        <!-- Cell 3 -->
+                        <div class="p-4 sm:p-5 border-r border-border-subtle flex flex-col justify-between">
+                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Full-Stack UI</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Angular</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">React</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Next.js</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">TypeScript</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Tailwind CSS</span>
+                            </div>
+                        </div>
+
+                        <!-- Cell 4 -->
+                        <div class="p-4 sm:p-5 flex flex-col justify-between">
+                            <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">Cloud &amp; Security</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure / GCP</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Docker &amp; K8s</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Keycloak</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Cloudflare</span>
+                                <span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Redis</span>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Card 3: Full-Stack & Frontend UI -->
-                    <div class="bg-surface-card rounded-2xl p-3.5 sm:p-6 md:p-8 backdrop-blur-xl border border-border-subtle relative overflow-hidden group hover:border-tertiary/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between mb-3 sm:mb-6">
-                                <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-tertiary-container/40 text-tertiary flex items-center justify-center border border-tertiary/20 flex-shrink-0">
-                                    <span class="material-symbols-outlined text-[20px] sm:text-[28px]">widgets</span>
-                                </div>
-                                <span class="font-code-sm text-[10px] sm:text-xs text-text-muted truncate ml-1">03 // FRONTEND</span>
-                            </div>
-                            <h3 class="font-headline-md text-sm sm:text-lg md:text-xl text-text-primary font-semibold mb-1.5 sm:mb-3 line-clamp-2 min-h-[2.2rem] sm:min-h-[2.8rem] flex items-center">Full-Stack &amp; Frontend UI</h3>
-                            <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
-                                Shipping multi-tenant SaaS portals, real-time WebSocket chat and scheduling workflows, and responsive, accessible interfaces built with Angular, React, Next.js, and Tailwind CSS.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-1 sm:gap-2 mt-auto">
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">Angular</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">React / Next.js</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">Tailwind CSS</span>
-                        </div>
-                    </div>
-
-                    <!-- Card 4: Cloud, DevOps & Security -->
-                    <div class="bg-surface-card rounded-2xl p-3.5 sm:p-6 md:p-8 backdrop-blur-xl border border-border-subtle relative overflow-hidden group hover:border-primary/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between mb-3 sm:mb-6">
-                                <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center border border-primary/20 flex-shrink-0">
-                                    <span class="material-symbols-outlined text-[20px] sm:text-[28px]">cloud_done</span>
-                                </div>
-                                <span class="font-code-sm text-[10px] sm:text-xs text-text-muted truncate ml-1">04 // CLOUD &amp; SEC</span>
-                            </div>
-                            <h3 class="font-headline-md text-sm sm:text-lg md:text-xl text-text-primary font-semibold mb-1.5 sm:mb-3 line-clamp-2 min-h-[2.2rem] sm:min-h-[2.8rem] flex items-center">Cloud, DevOps &amp; Security</h3>
-                            <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
-                                Deploying Docker &amp; Kubernetes workloads across Azure, GCP, and AWS—hardened with Keycloak IAM, Cloudflare WAF, automated CI/CD, and k6/xUnit/Jest test suites.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-1 sm:gap-2 mt-auto">
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">Azure / GCP</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">Docker &amp; K8s</span>
-                            <span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">Keycloak IAM</span>
-                        </div>
-                    </div>
-
                 </div>
+
             </section>
 
         </div>
     </main>
 
     <!-- Developer Avatar Lightbox Modal -->
-    <div id="avatar-lightbox-modal" class="fixed inset-0 bg-surface-container-lowest/85 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeAvatarModal()">
-        <div class="relative bg-surface-card border border-border-accent rounded-3xl p-5 sm:p-7 max-w-sm sm:max-w-md w-full shadow-2xl backdrop-blur-2xl flex flex-col items-center text-center transform scale-95 transition-transform duration-300" id="avatar-lightbox-card">
-            <button type="button" onclick="closeAvatarModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-surface-container-high flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-border-subtle" aria-label="Close Portrait">
-                <span class="material-symbols-outlined text-[20px]">close</span>
+    <div id="avatar-lightbox-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeAvatarModal()">
+        <div class="relative machined-tile rounded-2xl p-5 sm:p-6 max-w-sm sm:max-w-md w-full flex flex-col items-center text-center transform scale-95 transition-transform duration-300" id="avatar-lightbox-card">
+            <button type="button" onclick="closeAvatarModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-border-subtle" aria-label="Close Portrait">
+                <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
-            <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-2xl overflow-hidden p-1.5 bg-gradient-to-tr from-primary-container via-surface-container-high to-secondary shadow-2xl mb-4 mt-2 flex items-center justify-center">
-                <img id="avatar-lightbox-img" src="" alt="Developer Portrait" class="w-full h-full object-cover rounded-xl" />
+            <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-xl overflow-hidden border border-border-subtle mb-4 mt-2 flex items-center justify-center bg-surface-container">
+                <img id="avatar-lightbox-img" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro Portrait" class="w-full h-full object-cover object-top" />
             </div>
-            <h3 id="avatar-lightbox-name" class="font-headline-md text-xl sm:text-2xl text-text-primary font-bold">Oluwatobi Adejoro</h3>
-            <p id="avatar-lightbox-title" class="font-code-sm text-xs text-primary font-semibold mt-1">Senior Software Engineer • Distributed Systems &amp; Applied AI</p>
-            <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-secondary border border-secondary/20 text-xs font-code-sm">
-                <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-                Open to High-Impact Opportunities
+            <h3 id="avatar-lightbox-name" class="font-headline-md text-lg sm:text-xl text-text-primary font-bold">Oluwatobi Adejoro</h3>
+            <p id="avatar-lightbox-title" class="font-code-sm text-xs text-text-secondary mt-1">Senior Software Engineer · Distributed Systems &amp; Applied AI</p>
+            <span class="mt-3 status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-code-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span>Lagos, NG · Open to Global Remote</span>
             </span>
         </div>
     </div>
 
-    <!-- Centralized Persistent Footer -->
+    <!-- Centralized Persistent Machined Footer -->
     <div id="site-footer"></div>
 
     <!-- Core Interactive Scripts -->
