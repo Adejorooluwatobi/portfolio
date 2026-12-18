@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Resume & Technical Skills — Oluwatobi Adejoro</title>
+    <title>Resume &amp; Technical Skills — Oluwatobi Adejoro</title>
     <meta name="description" content="Professional experience, career timeline, formal education, and technical ecosystem of Oluwatobi Adejoro, Senior Software Engineer specializing in Full-Stack, Distributed Systems & Applied AI."/>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
     <link rel="alternate icon" type="image/png" href="assets/img/favicon.png"/>
-    
+
     <!-- Google Fonts & Material Symbols -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
-    
+
     <!-- Theme Stylesheet & Anti-flicker Init -->
     <link rel="stylesheet" href="assets/css/theme.css"/>
     <script>
@@ -22,7 +22,7 @@
         }
     </script>
 
-    <!-- Tailwind CSS with custom theme config matching design reference -->
+    <!-- Tailwind CSS with Machined Bento Design Tokens -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
     tailwind.config = {
@@ -49,14 +49,15 @@
                     "tertiary": "var(--color-tertiary)",
                     "tertiary-container": "var(--color-tertiary-container)",
                     "border-subtle": "var(--color-border-subtle)",
+                    "border-strong": "var(--color-border-strong)",
                     "border-accent": "var(--color-border-accent)",
                     "error": "var(--color-error)"
                 },
                 fontFamily: {
-                    "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
-                    "headline-md": ["Plus Jakarta Sans", "sans-serif"],
-                    "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
-                    "display-hero": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-lg": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                    "headline-md": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                    "headline-sm": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                    "display-hero": ["Plus Jakarta Sans", "Inter", "sans-serif"],
                     "body-lg": ["Inter", "sans-serif"],
                     "body-md": ["Inter", "sans-serif"],
                     "body-sm": ["Inter", "sans-serif"],
@@ -72,543 +73,422 @@
         @layer base {
             html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
             ::-webkit-scrollbar { width: 8px; }
-            ::-webkit-scrollbar-track { background: var(--color-surface-container-lowest); }
-            ::-webkit-scrollbar-thumb { background: var(--color-surface-container-high); border-radius: 4px; }
-            ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+            ::-webkit-scrollbar-track { background: var(--color-surface); }
+            ::-webkit-scrollbar-thumb { background: var(--color-surface-container-highest); border-radius: 4px; }
+            ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary selection:text-on-primary-container">
 
-    <!-- Centralized Persistent Header & Mobile Drawer -->
+    <!-- Centralized Persistent Machined Header & Mobile Drawer -->
     <div id="site-header"></div>
 
     <!-- Main Resume Page Content -->
-    <main class="w-full pt-28 pb-20 flex-grow">
-        <div class="relative w-full overflow-hidden">
-            
-            <!-- Ambient Violet Glow -->
-            <div class="absolute top-10 left-1/3 -translate-x-1/2 w-[700px] h-[350px] bg-primary-container/15 rounded-full blur-[140px] pointer-events-none"></div>
-            <div class="absolute top-80 right-10 w-[450px] h-[280px] bg-tertiary-container/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <main class="w-full pt-[92px] sm:pt-[100px] pb-16 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 space-y-16">
-                
-                <!-- Page Header Title -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border-subtle">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-border-subtle mb-3">
-                            <span class="material-symbols-outlined text-primary text-[16px]">history_edu</span>
-                            <span class="font-label-badge text-xs text-primary uppercase">Professional Track Record</span>
-                        </div>
-                        <h1 class="font-headline-lg text-3xl sm:text-4xl text-text-primary font-bold tracking-tight">Experience, Credentials & Skills</h1>
-                        <p class="font-body-md text-sm sm:text-base text-text-secondary mt-2 max-w-2xl">
-                            Senior Software Engineer leading teams and architecting high-throughput distributed backends, applied AI pipelines, and multi-tenant SaaS platforms across .NET, Node.js, Python, Angular, and React.
-                        </p>
+            <!-- Page Header Band -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7 border-b border-border-subtle">
+                <div>
+                    <div class="inline-flex items-center gap-2 font-code-sm text-[11px] text-primary uppercase tracking-widest font-semibold mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        <span>Professional Track Record</span>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <a class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-sm font-semibold flex items-center gap-2 hover:bg-primary hover:text-surface transition-all shadow-md download-cv-btn" href="#" data-cv-download="true" title="Download Verified Fullstack CV">
-                            <span class="material-symbols-outlined text-[18px]">download</span>
-                            <span>Download Full CV</span>
-                        </a>
+                    <h1 class="font-headline-lg text-2xl sm:text-4xl text-text-primary font-bold tracking-tight">Experience, Credentials &amp; Skills</h1>
+                    <p class="font-body-md text-sm sm:text-[15px] text-text-secondary mt-2 max-w-2xl">
+                        Senior Software Engineer leading teams and architecting high-throughput distributed backends, applied AI pipelines, and multi-tenant SaaS platforms across .NET, Node.js, Python, Angular, and React.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2.5 flex-shrink-0">
+                    <a class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity download-cv-btn" href="#" data-cv-download="true" title="Download Full CV">
+                        <span>Download Full CV</span>
+                        <span class="material-symbols-outlined text-[16px]">north_east</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Asymmetric 8/4 Section: Work Experience Timeline + Education, Selected Systems & Benchmarks -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="experience">
+
+                <!-- Left Column: Work Experience Timeline (8 Cols) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-code-sm text-xs text-text-muted uppercase tracking-widest font-semibold">Work Experience</h2>
+                        <span class="font-code-sm text-[11px] text-text-muted">2018 — Present</span>
+                    </div>
+
+                    <div id="experience-timeline" class="relative pl-5 sm:pl-6 space-y-4 border-l border-border-subtle">
+
+                        <!-- Milestone 1: TOMA Legal -->
+                        <div class="relative">
+                            <div class="absolute -left-[25px] sm:-left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface"></div>
+                            <div class="machined-tile machined-tile-hover rounded-2xl p-5 sm:p-6">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                                    <div>
+                                        <h3 class="font-headline-sm text-base sm:text-lg text-text-primary font-semibold">Senior Backend &amp; Full-Stack Engineer</h3>
+                                        <span class="font-code-sm text-xs text-text-muted block mt-0.5">TOMA Legal (TOMA Tech Ltd) · Legal-Tech</span>
+                                    </div>
+                                    <span class="status-pill font-code-sm text-[11px] font-medium px-2.5 py-0.5 rounded-md w-fit flex-shrink-0">Jun 2026 — Present</span>
+                                </div>
+                                <div class="font-body-md text-xs sm:text-sm text-text-secondary leading-relaxed mb-4 space-y-2">
+                                    <p>• <strong class="text-text-primary font-medium">PHiL Document Platform Architecture:</strong> Owned end-to-end backend architecture and full-stack delivery of PHiL, managing 1,500+ legal documents, automated template drafting, and OCR extraction.</p>
+                                    <p>• <strong class="text-text-primary font-medium">API Performance, Caching &amp; Resilience:</strong> Engineered ASP.NET Core (.NET 10) APIs with Redis caching and per-user rate-limiting (600 req/min), achieving 15–85ms median execution and 80–90 req/sec burst with zero 5xx errors in k6 benchmarks.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Enterprise Security &amp; Async Workers:</strong> Secured multi-tenant access with Keycloak IAM and Cloudflare WAF/DNS while offloading PDF/DOCX conversions and OCR extraction to RabbitMQ worker pipelines.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Legal Retrieve &amp; Certify:</strong> Delivered fixes and features across statutory/precedent RAG search and credential workflows, integrating Frappe ERP and Strapi CMS with React and Angular clients.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">ASP.NET Core (.NET 10)</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Redis</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RabbitMQ</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Keycloak IAM</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Cloudflare WAF</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">k6</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RAG &amp; OCR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 2: Afridam AI -->
+                        <div class="relative">
+                            <div class="absolute -left-[25px] sm:-left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-primary/70 ring-4 ring-surface"></div>
+                            <div class="machined-tile machined-tile-hover rounded-2xl p-5 sm:p-6">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                                    <div>
+                                        <h3 class="font-headline-sm text-base sm:text-lg text-text-primary font-semibold">Backend Lead Engineer</h3>
+                                        <span class="font-code-sm text-xs text-text-muted block mt-0.5">Afridam AI · AI SaaS Platform</span>
+                                    </div>
+                                    <span class="font-code-sm text-[11px] text-text-secondary px-2.5 py-0.5 rounded-md bg-surface-container border border-border-subtle w-fit flex-shrink-0">Oct 2025 — Apr 2026</span>
+                                </div>
+                                <div class="font-body-md text-xs sm:text-sm text-text-secondary leading-relaxed mb-4 space-y-2">
+                                    <p>• <strong class="text-text-primary font-medium">Technical Leadership &amp; Enablement:</strong> Led backend and frontend engineers, established code review standards, mentored junior developers, and owned core system architecture.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Greenfield SaaS Architecture:</strong> Architected and built the core backend from scratch using NestJS, TypeScript, Prisma, and PostgreSQL under Domain-Driven Design (DDD) and Clean Architecture.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Resilient AI &amp; Real-Time Pipelines:</strong> Built fault-tolerant external AI integrations with rate-limit/retry resilience alongside WebSocket chat, event-driven notifications, and live appointment scheduling.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Commerce, Payments &amp; Cloud:</strong> Implemented multi-role RBAC (Admin, Specialists, Vendors), embedded e-commerce, and payment gateway workflows on Google Cloud Platform.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">NestJS</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">TypeScript</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Prisma</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">PostgreSQL</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">DDD</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">WebSockets</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Google Cloud</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 3: Cytech Consult -->
+                        <div class="relative">
+                            <div class="absolute -left-[25px] sm:-left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-text-muted ring-4 ring-surface"></div>
+                            <div class="machined-tile machined-tile-hover rounded-2xl p-5 sm:p-6">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                                    <div>
+                                        <h3 class="font-headline-sm text-base sm:text-lg text-text-primary font-semibold">Senior Full-Stack Software Engineer</h3>
+                                        <span class="font-code-sm text-xs text-text-muted block mt-0.5">Cytech Consult · IT Consulting</span>
+                                    </div>
+                                    <span class="font-code-sm text-[11px] text-text-secondary px-2.5 py-0.5 rounded-md bg-surface-container border border-border-subtle w-fit flex-shrink-0">Mar 2020 — Present</span>
+                                </div>
+                                <p class="font-code-sm text-[11px] text-text-muted italic mb-3">Full-time contract engineer (2020–2025); non-exclusive consulting engagement (2025–Present)</p>
+                                <div class="font-body-md text-xs sm:text-sm text-text-secondary leading-relaxed mb-4 space-y-2">
+                                    <p>• <strong class="text-text-primary font-medium">NNSS Smart School System:</strong> Architected high-concurrency Python (FastAPI) backend and Angular portals for a campus digital wallet with audit-logged ledgers, RBAC, and real-time spending analytics.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Grace n Grit (E-Commerce &amp; 3PL Logistics):</strong> Hardened RabbitMQ order queues, Redis caching, and ASP.NET Core/Angular workflows on Azure—passing 100+ concurrent user load tests on schedule.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Enterprise API &amp; Cloud Delivery:</strong> Built REST/GraphQL microservices backed by PostgreSQL, SQL Server, and MongoDB, containerized with Docker/Kubernetes behind Cloudflare.</p>
+                                    <p>• <strong class="text-text-primary font-medium">Early Foundation (Netop Placement):</strong> Completed engineering internship placement at Netop Business Systems (Aug 2018 – Jan 2019) via Cytech Consult.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Python (FastAPI)</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">ASP.NET Core</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Angular</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">RabbitMQ</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure</span>
+                                    <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Docker &amp; K8s</span>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
-                <!-- Section: Exact Career Timeline & Formal Education -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start" id="experience">
-                    
-                    <!-- Left Column: Work Experience Timeline (8 Cols) -->
-                    <div class="lg:col-span-8 space-y-8">
-                        <div>
-                            <span class="font-label-badge text-xs text-primary uppercase tracking-widest block mb-1 font-semibold">Career Milestones</span>
-                            <h2 class="font-headline-md text-2xl text-text-primary font-bold">Work Experience</h2>
+                <!-- Right Column: Education, Selected Systems & Engineering Benchmarks (4 Cols) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-code-sm text-xs text-text-muted uppercase tracking-widest font-semibold">Credentials &amp; Highlights</h2>
+                    </div>
+
+                    <!-- Formal Education Tile -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 sm:p-6">
+                        <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-widest block mb-3">Formal Education</span>
+                        <h3 class="font-headline-sm text-base text-text-primary font-semibold">B.Sc. in Computer Science</h3>
+                        <p class="font-body-sm text-xs text-text-secondary mt-1 mb-3">National Open University of Nigeria</p>
+                        <span class="status-pill inline-flex items-center gap-1.5 font-code-sm text-[11px] font-medium px-2.5 py-1 rounded-md">
+                            <span>Graduated: September 2021</span>
+                        </span>
+                    </div>
+
+                    <!-- Selected Engineering Systems Tile -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl overflow-hidden">
+                        <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between">
+                            <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-widest font-semibold">Selected Systems</span>
+                            <a href="portfolio" class="font-code-sm text-[11px] text-text-secondary hover:text-text-primary transition-colors">View All ↗</a>
                         </div>
-
-                        <div id="experience-timeline" class="relative pl-6 sm:pl-8 space-y-8 border-l border-surface-container-highest">
-                            
-                            <!-- Milestone 1: Senior Backend & Full-Stack Engineer at TOMA Legal (TOMA Tech Ltd) -->
-                            <div class="relative group">
-                                <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-primary-container ring-4 ring-surface"></div>
-                                <div class="bg-surface-card rounded-2xl p-6 sm:p-7 backdrop-blur-xl border border-border-subtle hover:border-primary/40 transition-colors shadow-lg">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                        <h3 class="font-headline-sm text-lg text-text-primary font-semibold">Senior Backend &amp; Full-Stack Engineer</h3>
-                                        <span class="font-code-sm text-xs text-secondary font-medium px-2.5 py-0.5 rounded bg-surface-container-high border border-border-subtle w-fit">June 2026 — Present</span>
-                                    </div>
-                                    <span class="font-code-sm text-xs text-primary block mb-3 font-medium">TOMA Legal (TOMA Tech Ltd) • Legal-Tech</span>
-                                    <div class="font-body-md text-sm text-text-secondary leading-relaxed mb-4 space-y-2">
-                                        <p>• <strong class="text-text-primary font-semibold">PHiL Document Platform Architecture:</strong> Owned the end-to-end backend architecture and full-stack delivery of PHiL, a production legal document processing, automated template drafting, and OCR extraction platform managing 1,500+ legal documents, templates, and precedents.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">API Performance, Caching &amp; Resilience:</strong> Engineered ASP.NET Core (.NET 10) APIs with Redis caching and per-user rate-limiting (600 req/min authenticated), achieving 15–85ms median server/database execution times and sustaining 80–90 req/sec burst traffic with zero 5xx errors in k6 load benchmarks.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Enterprise Security &amp; Asynchronous Workers:</strong> Secured multi-tenant access with Keycloak IAM and Cloudflare WAF/DNS policies while offloading heavy PDF/DOCX conversions and OCR extraction to asynchronous RabbitMQ worker pipelines.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Legal Retrieve &amp; Certify Enhancements:</strong> Delivered production bug fixes, feature updates, and maintenance across Legal Retrieve (statutory and precedent RAG search) and Certify (study track and credential workflows), integrating Frappe ERP and Strapi CMS with React and Angular clients.</p>
-                                    </div>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">ASP.NET Core (.NET 10)</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Redis</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">RabbitMQ</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Keycloak IAM</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Cloudflare WAF</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">k6</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">RAG &amp; OCR</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">React &amp; Angular</span>
-                                    </div>
-                                </div>
+                        <div class="divide-y divide-border-subtle">
+                            <div class="px-5 py-3.5">
+                                <div class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold">Multi-Tenant POS SaaS Platform</div>
+                                <p class="font-body-sm text-xs text-text-secondary mt-0.5">Admin &amp; Terminal Angular apps, ASP.NET Core API, PostgreSQL &amp; Docker.</p>
                             </div>
-
-                            <!-- Milestone 2: Backend Lead Engineer at Afridam AI -->
-                            <div class="relative group">
-                                <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-secondary ring-4 ring-surface"></div>
-                                <div class="bg-surface-card rounded-2xl p-6 sm:p-7 backdrop-blur-xl border border-border-subtle hover:border-secondary/40 transition-colors shadow-lg">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                        <h3 class="font-headline-sm text-lg text-text-primary font-semibold">Backend Lead Engineer</h3>
-                                        <span class="font-code-sm text-xs text-secondary font-medium px-2.5 py-0.5 rounded bg-surface-container-high border border-border-subtle w-fit">October 2025 — April 2026</span>
-                                    </div>
-                                    <span class="font-code-sm text-xs text-secondary block mb-3 font-medium">Afridam AI • AI SaaS Platform</span>
-                                    <div class="font-body-md text-sm text-text-secondary leading-relaxed mb-4 space-y-2">
-                                        <p>• <strong class="text-text-primary font-semibold">Technical Leadership &amp; Team Enablement:</strong> Led a team of software engineers across backend and frontend delivery—establishing code review standards, guiding junior developers through frontend/API integration bottlenecks, and owning core system architecture.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Greenfield SaaS Architecture:</strong> Architected and built the core backend from scratch using NestJS, TypeScript, Prisma, and PostgreSQL under Domain-Driven Design (DDD) and clean architecture principles.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Resilient AI &amp; Real-Time Pipelines:</strong> Engineered fault-tolerant external AI integration services with rate-limit handling and retry resilience, alongside real-time WebSocket chat, event-driven notifications, and live specialist appointment scheduling.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Commerce, Payments &amp; Cloud Deployment:</strong> Built multi-role access control (Admin, Specialists, Vendors), an embedded e-commerce module, and payment gateway workflows with transaction validation and error recovery on Google Cloud Platform.</p>
-                                    </div>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">NestJS</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">TypeScript</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Prisma</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">PostgreSQL</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">DDD</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">WebSockets</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">AI Integration</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Google Cloud</span>
-                                    </div>
-                                </div>
+                            <div class="px-5 py-3.5">
+                                <div class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold">Field Support SaaS Platform</div>
+                                <p class="font-body-sm text-xs text-text-secondary mt-0.5">Automated ticketing &amp; dispatch integrating Azure AI, Azure Maps &amp; GCP.</p>
                             </div>
-
-                            <!-- Milestone 3: Senior Full-Stack Software Engineer at Cytech Consult -->
-                            <div class="relative group">
-                                <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-surface"></div>
-                                <div class="bg-surface-card rounded-2xl p-6 sm:p-7 backdrop-blur-xl border border-border-subtle hover:border-border-accent transition-colors shadow-lg">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                        <h3 class="font-headline-sm text-lg text-text-primary font-semibold">Senior Full-Stack Software Engineer</h3>
-                                        <span class="font-code-sm text-xs text-text-muted px-2.5 py-0.5 rounded bg-surface-container-high border border-border-subtle w-fit">March 2020 — Present</span>
-                                    </div>
-                                    <span class="font-code-sm text-xs text-primary block mb-1 font-medium">Cytech Consult • IT Consulting</span>
-                                    <span class="font-body-sm text-xs text-text-muted italic block mb-3">Full-time contract engineer (2020–2025); non-exclusive consulting engagement (2025–Present)</span>
-                                    <div class="font-body-md text-sm text-text-secondary leading-relaxed mb-4 space-y-2">
-                                        <p>• <strong class="text-text-primary font-semibold">NNSS Smart School System (Backend Architecture &amp; Full-Stack):</strong> Architected the high-concurrency Python (FastAPI) backend and contributed across Angular portals for a campus digital wallet serving parents, students, and administrators—implementing audit-logged ledger transactions, role-based access control, and real-time spending analytics.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Grace n Grit (E-Commerce &amp; 3PL Logistics):</strong> Stepped in during the final pre-launch sprint to resolve integration bottlenecks, harden RabbitMQ order queues and Redis caching, and finalize ASP.NET Core/Angular workflows on Azure—passing 100+ concurrent user load tests on schedule.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Enterprise API &amp; Cloud Delivery:</strong> Built modular microservices and REST/GraphQL APIs backed by PostgreSQL, SQL Server, and MongoDB—eliminating N+1 query bottlenecks, containerizing services with Docker/Kubernetes, and automating CI/CD pipelines secured behind Cloudflare.</p>
-                                        <p>• <strong class="text-text-primary font-semibold">Early Engineering Foundation (Netop Placement):</strong> Completed an engineering internship placement at Netop Business Systems (Aug 2018 – Jan 2019) via Cytech Consult, building frontend web components in HTML, CSS, and JavaScript and adopting structured Git code review and QA practices.</p>
-                                    </div>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Python (FastAPI)</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">ASP.NET Core</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Angular</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">RabbitMQ</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Redis</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Azure</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">PostgreSQL / SQL Server</span>
-                                        <span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">Docker &amp; K8s</span>
-                                    </div>
-                                </div>
+                            <div class="px-5 py-3.5">
+                                <div class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold">TSL Hub — Law Firm Client Portal</div>
+                                <p class="font-body-sm text-xs text-text-secondary mt-0.5">Secure role-based client communication &amp; real-time case workflows.</p>
                             </div>
-
                         </div>
                     </div>
 
-                    <!-- Right Column: Formal Education, Selected Projects & Philosophy (4 Cols) -->
-                    <div class="lg:col-span-4 space-y-6">
-                        <div>
-                            <span class="font-label-badge text-xs text-secondary uppercase tracking-widest block mb-1 font-semibold">Credentials</span>
-                            <h2 class="font-headline-md text-2xl text-text-primary font-bold">Formal Education</h2>
+                    <!-- Engineering Benchmarks 2x2 Tile -->
+                    <div class="machined-tile rounded-2xl overflow-hidden">
+                        <div class="px-5 py-3.5 border-b border-border-subtle">
+                            <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-widest font-semibold">Engineering Benchmarks</span>
                         </div>
-
-                        <!-- Degree Card -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-secondary/40 transition-colors shadow-lg">
-                            <div class="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center mb-4 border border-secondary/20">
-                                <span class="material-symbols-outlined text-[22px]">school</span>
+                        <div class="grid grid-cols-2">
+                            <div class="p-4 border-r border-b border-border-subtle">
+                                <div class="font-code-md text-lg font-bold text-text-primary">15–85ms</div>
+                                <div class="font-code-sm text-[11px] text-text-muted mt-0.5">Median Latency</div>
                             </div>
-                            <span class="font-code-sm text-xs text-secondary block mb-1 font-semibold">Graduated: September 2021</span>
-                            <h3 class="font-headline-sm text-base text-text-primary font-bold mb-1">B.Sc. in Computer Science</h3>
-                            <p class="font-body-sm text-xs text-text-muted mb-3">National Open University of Nigeria</p>
-                            <p class="font-body-sm text-xs text-text-secondary leading-relaxed">
-                                Core foundation in software engineering, algorithms, database architecture, distributed systems, and computer networks.
-                            </p>
-                        </div>
-
-                        <!-- Selected Engineering Projects Card -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-primary/40 transition-colors shadow-lg space-y-4">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center border border-primary/20 shrink-0">
-                                        <span class="material-symbols-outlined text-[20px]">layers</span>
-                                    </div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-bold">Selected Projects</h3>
-                                </div>
-                                <a href="portfolio" class="font-code-sm text-xs text-primary hover:underline">View All →</a>
+                            <div class="p-4 border-b border-border-subtle">
+                                <div class="font-code-md text-lg font-bold text-primary">80–90/s</div>
+                                <div class="font-code-sm text-[11px] text-text-muted mt-0.5">Burst (0 5xx)</div>
                             </div>
-                            <div class="space-y-3 text-xs text-text-secondary leading-relaxed">
-                                <div class="pb-3 border-b border-border-subtle">
-                                    <div class="font-headline-sm text-text-primary font-semibold mb-0.5">Multi-Tenant POS SaaS Platform</div>
-                                    <p>Retail POS with separate Admin &amp; Terminal Angular apps, ASP.NET Core API, PostgreSQL, KeepAlive workers &amp; Docker.</p>
-                                </div>
-                                <div class="pb-3 border-b border-border-subtle">
-                                    <div class="font-headline-sm text-text-primary font-semibold mb-0.5">Field Support SaaS Platform</div>
-                                    <p>Multi-tenant automated ticketing &amp; field-dispatch platform integrating Azure AI, Azure Maps, and Google Cloud with Angular.</p>
-                                </div>
-                                <div>
-                                    <div class="font-headline-sm text-text-primary font-semibold mb-0.5">TSL Hub — Law Firm Client Portal</div>
-                                    <p>Secure, role-based client communication and case workflow portal with real-time updates and granular access control.</p>
-                                </div>
+                            <div class="p-4 border-r border-border-subtle">
+                                <div class="font-code-md text-lg font-bold text-text-primary">1,500+</div>
+                                <div class="font-code-sm text-[11px] text-text-muted mt-0.5">Docs Pipeline</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="font-code-md text-lg font-bold text-text-primary">7+ Years</div>
+                                <div class="font-code-sm text-[11px] text-text-muted mt-0.5">Production Systems</div>
                             </div>
                         </div>
-
-                        <!-- Quick Fact Card -->
-                        <div class="bg-surface-container-low rounded-2xl p-6 border border-border-subtle">
-                            <h4 class="font-headline-sm text-sm text-text-primary font-semibold mb-2 flex items-center gap-2">
-                                <span class="material-symbols-outlined text-tertiary text-[18px]">verified</span>
-                                <span>Engineering Philosophy</span>
-                            </h4>
-                            <p class="font-body-sm text-xs text-text-muted leading-relaxed">
-                                Combining Clean Architecture, Domain-Driven Design, asynchronous messaging, and k6 load-tested resilience with applied AI workflows to build systems that scale cleanly in production.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Section: Interactive 3-Column Skills & Technology Ecosystem Matrix -->
-                <div class="pt-8">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                        <div>
-                            <span class="font-label-badge text-xs text-secondary uppercase tracking-widest block mb-2 font-semibold">Technical Proficiency</span>
-                            <h2 class="font-headline-lg text-2xl sm:text-3xl text-text-primary font-bold">Skills &amp; Technology Ecosystem</h2>
-                        </div>
-                        <p class="font-code-sm text-xs sm:text-sm text-text-muted">
-                            Battle-tested across SaaS, Legal-Tech, Fintech &amp; Applied AI
-                        </p>
-                    </div>
-
-                    <div id="skills-matrix" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        
-                        <!-- Card 1: Backend & APIs -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-primary/40 transition-colors shadow-lg flex flex-col">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary border border-border-subtle">
-                                    <span class="material-symbols-outlined text-[20px]">dns</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-semibold">Backend &amp; APIs</h3>
-                                    <span class="font-code-sm text-xs text-text-muted">High-throughput services &amp; ORMs</span>
-                                </div>
-                            </div>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">ASP.NET Core (.NET 8/10)</span>
-                                        <span class="text-primary font-semibold">95%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 95%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Node.js (NestJS &amp; Express)</span>
-                                        <span class="text-primary font-semibold">94%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 94%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Python (FastAPI)</span>
-                                        <span class="text-primary font-semibold">88%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 88%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">REST, GraphQL, gRPC &amp; WebSockets</span>
-                                        <span class="text-primary font-semibold">93%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 93%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">EF Core</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Dapper</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Prisma</span>
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Languages & Frontend -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-secondary/40 transition-colors shadow-lg flex flex-col">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary border border-border-subtle">
-                                    <span class="material-symbols-outlined text-[20px]">web</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-semibold">Languages &amp; Frontend</h3>
-                                    <span class="font-code-sm text-xs text-text-muted">Core languages &amp; modern UI</span>
-                                </div>
-                            </div>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">C# &amp; TypeScript / JS (ES6+)</span>
-                                        <span class="text-secondary font-semibold">95%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 95%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Angular Framework</span>
-                                        <span class="text-secondary font-semibold">92%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 92%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">React &amp; Next.js</span>
-                                        <span class="text-secondary font-semibold">94%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 94%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Python &amp; SQL</span>
-                                        <span class="text-secondary font-semibold">90%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Tailwind CSS</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">HTML5 / CSS3</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Redux</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Context API</span>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: Data, Search & Messaging -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-tertiary/40 transition-colors shadow-lg flex flex-col">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-tertiary border border-border-subtle">
-                                    <span class="material-symbols-outlined text-[20px]">database</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-semibold">Data, Search &amp; Messaging</h3>
-                                    <span class="font-code-sm text-xs text-text-muted">Databases, caching &amp; queues</span>
-                                </div>
-                            </div>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">PostgreSQL &amp; SQL Server</span>
-                                        <span class="text-tertiary font-semibold">93%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 93%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Redis Caching &amp; Rate-Limiting</span>
-                                        <span class="text-tertiary font-semibold">91%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 91%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">RabbitMQ Async Workers</span>
-                                        <span class="text-tertiary font-semibold">90%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">MongoDB, MySQL &amp; OpenSearch</span>
-                                        <span class="text-tertiary font-semibold">87%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 87%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">OpenSearch</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">MySQL</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">MongoDB</span>
-                            </div>
-                        </div>
-
-                        <!-- Card 4: Cloud, DevOps & Security -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-primary/40 transition-colors shadow-lg flex flex-col">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary border border-border-subtle">
-                                    <span class="material-symbols-outlined text-[20px]">cloud_sync</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-semibold">Cloud, DevOps &amp; Security</h3>
-                                    <span class="font-code-sm text-xs text-text-muted">Multi-cloud, IAM &amp; pipelines</span>
-                                </div>
-                            </div>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Azure, GCP &amp; AWS</span>
-                                        <span class="text-primary font-semibold">90%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Docker &amp; Kubernetes</span>
-                                        <span class="text-primary font-semibold">88%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 88%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Keycloak (SSO/IAM) &amp; Cloudflare</span>
-                                        <span class="text-primary font-semibold">89%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-primary rounded-full" style="width: 89%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure App Services / SQL</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">GitLab CI/CD</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">GitHub Actions</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Cloudflare WAF/DNS/SSL</span>
-                            </div>
-                        </div>
-
-                        <!-- Card 5: Applied AI & Document Tech -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-secondary/40 transition-colors shadow-lg flex flex-col">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary border border-border-subtle">
-                                    <span class="material-symbols-outlined text-[20px]">psychology</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-semibold">Applied AI &amp; Document Tech</h3>
-                                    <span class="font-code-sm text-xs text-text-muted">RAG, LLMs &amp; OCR pipelines</span>
-                                </div>
-                            </div>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Retrieval-Augmented Generation (RAG)</span>
-                                        <span class="text-secondary font-semibold">88%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 88%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">LLM API Orchestration</span>
-                                        <span class="text-secondary font-semibold">90%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">OCR &amp; Document Pipelines</span>
-                                        <span class="text-secondary font-semibold">91%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-secondary rounded-full" style="width: 91%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">LibreOffice</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Tesseract OCR</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure Cognitive Services</span>
-                            </div>
-                        </div>
-
-                        <!-- Card 6: Architecture & Testing -->
-                        <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-tertiary/40 transition-colors shadow-lg flex flex-col">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-tertiary border border-border-subtle">
-                                    <span class="material-symbols-outlined text-[20px]">architecture</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-base text-text-primary font-semibold">Architecture &amp; Testing</h3>
-                                    <span class="font-code-sm text-xs text-text-muted">System design &amp; verification</span>
-                                </div>
-                            </div>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">DDD, Clean Architecture &amp; SOLID</span>
-                                        <span class="text-tertiary font-semibold">94%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 94%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">Microservices &amp; Event-Driven Design</span>
-                                        <span class="text-tertiary font-semibold">92%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 92%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-code-sm text-xs mb-1.5">
-                                        <span class="text-text-primary font-medium">k6 Load Testing &amp; Unit/E2E Suites</span>
-                                        <span class="text-tertiary font-semibold">90%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-tertiary rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">xUnit / NUnit</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Moq</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Jest</span>
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">Cypress</span>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
 
             </div>
 
+            <!-- Section: Skills & Technology Ecosystem (6 Machined Tiles) -->
+            <div class="pt-4 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-border-subtle">
+                    <div>
+                        <span class="font-code-sm text-[11px] text-primary uppercase tracking-widest font-semibold block mb-1">Technical Proficiency</span>
+                        <h2 class="font-headline-md text-xl sm:text-2xl text-text-primary font-bold tracking-tight">Skills &amp; Technology Ecosystem</h2>
+                    </div>
+                    <p class="font-code-sm text-xs text-text-muted">Battle-tested across SaaS, Legal-Tech, Fintech &amp; Applied AI</p>
+                </div>
+
+                <div id="skills-matrix" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                    <!-- Skill Card 1 -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">Backend &amp; APIs</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">High-throughput services &amp; ORMs</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">dns</span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">ASP.NET Core (.NET 8/10)</span><span class="text-text-primary font-semibold">95%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 95%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Node.js (NestJS &amp; Express)</span><span class="text-text-primary font-semibold">94%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 94%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Python (FastAPI)</span><span class="text-text-primary font-semibold">88%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 88%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">REST, GraphQL, gRPC &amp; WS</span><span class="text-text-primary font-semibold">93%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 93%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">EF Core</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Dapper</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Prisma</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">Languages &amp; Frontend</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">Core languages &amp; modern UI</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">web</span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">C# &amp; TypeScript / JS (ES6+)</span><span class="text-text-primary font-semibold">95%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 95%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Angular Framework</span><span class="text-text-primary font-semibold">92%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 92%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">React &amp; Next.js</span><span class="text-text-primary font-semibold">94%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 94%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Python &amp; SQL</span><span class="text-text-primary font-semibold">90%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Tailwind CSS</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">HTML5 / CSS3</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Redux</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Context API</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">Data, Search &amp; Messaging</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">Databases, caching &amp; queues</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">database</span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">PostgreSQL &amp; SQL Server</span><span class="text-text-primary font-semibold">93%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 93%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Redis Caching &amp; Rate-Limiting</span><span class="text-text-primary font-semibold">91%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 91%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">RabbitMQ Async Workers</span><span class="text-text-primary font-semibold">90%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">MongoDB, MySQL &amp; OpenSearch</span><span class="text-text-primary font-semibold">87%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 87%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">OpenSearch</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">MySQL</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">Cloud, DevOps &amp; Security</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">Multi-cloud, IAM &amp; pipelines</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">cloud_sync</span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Azure, GCP &amp; AWS</span><span class="text-text-primary font-semibold">90%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Docker &amp; Kubernetes</span><span class="text-text-primary font-semibold">88%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 88%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Keycloak IAM &amp; Cloudflare WAF</span><span class="text-text-primary font-semibold">89%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 89%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure SQL</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">GitLab CI/CD</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">GitHub Actions</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 5 -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">Applied AI &amp; Document Tech</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">RAG, LLMs &amp; OCR pipelines</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">psychology</span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Retrieval-Augmented Gen (RAG)</span><span class="text-text-primary font-semibold">88%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 88%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">LLM API Orchestration</span><span class="text-text-primary font-semibold">90%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">OCR &amp; Document Pipelines</span><span class="text-text-primary font-semibold">91%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 91%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">LibreOffice</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Tesseract OCR</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Azure AI</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 6 -->
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">Architecture &amp; Testing</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">System design &amp; verification</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">architecture</span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">DDD, Clean Arch &amp; SOLID</span><span class="text-text-primary font-semibold">94%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 94%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">Microservices &amp; Event-Driven</span><span class="text-text-primary font-semibold">92%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 92%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-code-sm text-xs mb-1"><span class="text-text-secondary">k6 Load &amp; Unit/E2E Testing</span><span class="text-text-primary font-semibold">90%</span></div>
+                                <div class="h-1 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">xUnit / NUnit</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Moq</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Jest</span>
+                            <span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">Cypress</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
     </main>
 
-    <!-- Centralized Persistent Footer -->
+    <!-- Centralized Persistent Machined Footer -->
     <div id="site-footer"></div>
 
     <!-- Core Interactive Scripts -->

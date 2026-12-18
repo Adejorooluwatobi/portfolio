@@ -1,51 +1,56 @@
-<!-- Top Persistent Navigation Bar -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl border-b border-border-subtle">
-    <div class="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-4">
-        
-        <!-- Brand & Availability -->
-        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
-            <a class="group flex items-center gap-2.5 sm:gap-3 min-w-0" href="./">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center transition-colors group-hover:bg-primary-container border border-border-subtle">
-                    <span id="header-brand-monogram" class="font-code-md text-primary font-bold group-hover:text-on-primary-container">OA</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                    <span id="header-brand-name" class="font-headline-sm text-text-primary leading-tight font-semibold text-sm sm:text-base truncate">Oluwatobi Adejoro</span>
-                    <span id="header-primary-title" class="font-code-sm text-text-muted leading-tight text-[11px] sm:text-xs truncate">Senior Software Engineer</span>
-                </div>
-            </a>
-            <div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-border-subtle flex-shrink-0">
-                <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-                <span class="font-label-badge text-[11px] text-secondary tracking-wide">Available for opportunities</span>
-            </div>
-        </div>
+<!-- Top Persistent Machined Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-border-subtle backdrop-blur-md" style="background-color: var(--header-bg);">
+    <div class="h-[68px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
 
-        <!-- Multi-Page Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-1 bg-surface-container-low/80 p-1.5 rounded-xl border border-border-subtle" id="nav-links">
-            <a class="nav-item px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" data-page="index" href="./">About</a>
-            <a class="nav-item px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" data-page="resume" href="resume">Resume & Skills</a>
-            <a class="nav-item px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" data-page="portfolio" href="portfolio">Featured Works</a>
-            <a class="nav-item px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" data-page="articles" href="articles">Articles</a>
-            <a class="nav-item px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" data-page="contact" href="contact">Contact</a>
+        <!-- Brand Mark -->
+        <a class="group flex items-center gap-2.5 min-w-0" href="./">
+            <div class="w-8 h-8 rounded-md bg-[#0f1115] text-white dark:bg-surface-container dark:text-text-primary border border-border-subtle flex-shrink-0 flex items-center justify-center transition-colors group-hover:border-primary">
+                <span id="header-brand-monogram" class="font-code-sm text-xs font-bold tracking-tight">OA</span>
+            </div>
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="header-brand-name" class="font-headline-sm text-text-primary font-semibold text-sm sm:text-[15px] tracking-tight truncate">Oluwatobi Adejoro</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" title="Available for Global Remote"></span>
+            </div>
+        </a>
+
+        <!-- Center Navigation Links (Flat, Unboxed) -->
+        <nav class="hidden lg:flex items-center gap-1" id="nav-links" aria-label="Primary Navigation">
+            <a class="nav-item px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary transition-colors text-sm font-medium" data-page="index" href="./">About</a>
+            <a class="nav-item px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary transition-colors text-sm font-medium" data-page="resume" href="resume">Resume</a>
+            <a class="nav-item px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary transition-colors text-sm font-medium" data-page="portfolio" href="portfolio">Works</a>
+            <a class="nav-item px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary transition-colors text-sm font-medium" data-page="articles" href="articles">Articles</a>
+            <a class="nav-item px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary transition-colors text-sm font-medium" data-page="contact" href="contact">Contact</a>
         </nav>
 
-        <!-- Actions: Socials, CV Download, Theme Toggle, Mobile Menu Button -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            <button type="button" class="theme-toggle-btn w-9 h-9 rounded-lg bg-surface-container-high/70 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
-                <span class="material-symbols-outlined theme-icon text-[19px] sm:text-[20px]">light_mode</span>
-            </button>
-            <a class="hidden sm:flex w-9 h-9 rounded-lg bg-surface-container-high/70 items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" href="https://github.com/Adejorooluwatobi" rel="noopener noreferrer" target="_blank" title="GitHub">
-                <span class="material-symbols-outlined text-[20px]">code</span>
-            </a>
-            <a class="hidden sm:flex w-9 h-9 rounded-lg bg-surface-container-high/70 items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" href="https://www.linkedin.com/in/adejoro-oluwatobi-6009411b5/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
-                <span class="material-symbols-outlined text-[20px]">share</span>
-            </a>
-            <a class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-sm font-semibold hover:bg-primary hover:text-surface transition-all shadow-md download-cv-btn flex-shrink-0" href="#" data-cv-download="true" title="Download Verified Fullstack CV">
-                <span class="material-symbols-outlined text-[18px]">download</span>
+        <!-- Right Controls: Download CV, Segmented Theme Switcher, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+            <a class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-card border border-border-subtle hover:border-border-accent text-text-primary font-code-sm text-xs font-medium transition-colors download-cv-btn flex-shrink-0" href="#" data-cv-download="true" title="Download Verified CV">
                 <span>Download CV</span>
+                <span aria-hidden="true" class="text-[12px] leading-none">↗</span>
             </a>
-            <!-- Mobile Hamburger Toggle -->
-            <button id="mobile-menu-toggle" type="button" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-text-primary hover:bg-surface-container-highest transition-colors border border-border-subtle flex-shrink-0" aria-label="Toggle Navigation Menu">
-                <span class="material-symbols-outlined text-[22px] sm:text-[24px]">menu</span>
+
+            <!-- Segmented Light / Dark Toggle (Inline SVGs for 0ms instant paint) -->
+            <button type="button" class="theme-toggle-btn inline-flex items-center p-0.5 rounded-lg bg-surface-container border border-border-subtle text-text-muted flex-shrink-0" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
+                <span class="theme-seg-sun w-7 h-7 rounded-md flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                </span>
+                <span class="theme-seg-moon w-7 h-7 rounded-md flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle (Inline SVG for 0ms instant paint) -->
+            <button id="mobile-menu-toggle" type="button" class="lg:hidden w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-text-primary hover:bg-surface-container-high transition-colors border border-border-subtle flex-shrink-0" aria-label="Toggle Navigation Menu">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
             </button>
         </div>
 
@@ -53,66 +58,69 @@
 </header>
 
 <!-- Mobile Drawer Overlay & Menu -->
-<div id="mobile-menu-backdrop" class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
-<div id="mobile-menu-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-full bg-surface-container-low border-l border-border-subtle z-50 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 shadow-2xl">
+<div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<div id="mobile-menu-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-full bg-surface-card border-l border-border-subtle z-50 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300">
     <div>
-        <div class="flex items-center justify-between pb-6 border-b border-border-subtle mb-6">
-            <div class="flex items-center gap-3">
-                <div id="mobile-brand-monogram" class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-bold font-code-md">OA</div>
-                <span class="font-headline-sm text-text-primary font-semibold">Menu</span>
+        <div class="flex items-center justify-between pb-5 border-b border-border-subtle mb-5">
+            <div class="flex items-center gap-2.5">
+                <div id="mobile-brand-monogram" class="w-8 h-8 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-code-sm text-xs">OA</div>
+                <span class="font-headline-sm text-text-primary font-semibold text-sm">Navigation</span>
             </div>
-            <button id="mobile-menu-close" type="button" class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-text-muted hover:text-text-primary">
-                <span class="material-symbols-outlined text-[20px]">close</span>
+            <button id="mobile-menu-close" type="button" class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-muted hover:text-text-primary border border-border-subtle" aria-label="Close Menu">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
             </button>
         </div>
-        <nav class="flex flex-col gap-2" id="mobile-nav-links">
-            <a class="mobile-nav-item px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center justify-between" data-page="index" href="./">
-                <span>About Overview</span>
+        <nav class="flex flex-col gap-1.5" id="mobile-nav-links">
+            <a class="mobile-nav-item px-3.5 py-2.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors text-sm font-medium flex items-center justify-between" data-page="index" href="./">
+                <span>About</span>
                 <span class="material-symbols-outlined text-[18px]">person</span>
             </a>
-            <a class="mobile-nav-item px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center justify-between" data-page="resume" href="resume">
-                <span>Resume & Skills</span>
+            <a class="mobile-nav-item px-3.5 py-2.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors text-sm font-medium flex items-center justify-between" data-page="resume" href="resume">
+                <span>Resume &amp; Skills</span>
                 <span class="material-symbols-outlined text-[18px]">description</span>
             </a>
-            <a class="mobile-nav-item px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center justify-between" data-page="portfolio" href="portfolio">
+            <a class="mobile-nav-item px-3.5 py-2.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors text-sm font-medium flex items-center justify-between" data-page="portfolio" href="portfolio">
                 <span>Featured Works</span>
                 <span class="material-symbols-outlined text-[18px]">layers</span>
             </a>
-            <a class="mobile-nav-item px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center justify-between" data-page="articles" href="articles">
-                <span>Articles & Insights</span>
+            <a class="mobile-nav-item px-3.5 py-2.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors text-sm font-medium flex items-center justify-between" data-page="articles" href="articles">
+                <span>Articles &amp; Insights</span>
                 <span class="material-symbols-outlined text-[18px]">edit_note</span>
             </a>
-            <a class="mobile-nav-item px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center justify-between" data-page="contact" href="contact">
-                <span>Contact Inquiries</span>
+            <a class="mobile-nav-item px-3.5 py-2.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors text-sm font-medium flex items-center justify-between" data-page="contact" href="contact">
+                <span>Contact</span>
                 <span class="material-symbols-outlined text-[18px]">mail</span>
             </a>
         </nav>
     </div>
-    <div class="pt-6 border-t border-border-subtle space-y-3">
+    <div class="pt-5 border-t border-border-subtle space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
-            <a href="https://github.com/Adejorooluwatobi" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-surface-container-high text-text-primary text-xs font-semibold flex items-center justify-center gap-2 border border-border-subtle hover:bg-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[18px]">code</span>
+            <a href="https://github.com/Adejorooluwatobi" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-surface-container text-text-primary text-xs font-code-sm font-medium flex items-center justify-center gap-1.5 border border-border-subtle hover:border-border-accent transition-colors">
                 <span>GitHub</span>
+                <span class="material-symbols-outlined text-[14px]">north_east</span>
             </a>
-            <a href="https://www.linkedin.com/in/adejoro-oluwatobi-6009411b5/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-surface-container-high text-text-primary text-xs font-semibold flex items-center justify-center gap-2 border border-border-subtle hover:bg-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[18px]">share</span>
+            <a href="https://www.linkedin.com/in/adejoro-oluwatobi-6009411b5/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-surface-container text-text-primary text-xs font-code-sm font-medium flex items-center justify-center gap-1.5 border border-border-subtle hover:border-border-accent transition-colors">
                 <span>LinkedIn</span>
+                <span class="material-symbols-outlined text-[14px]">north_east</span>
             </a>
         </div>
-        <button type="button" class="theme-toggle-btn w-full py-2.5 px-4 rounded-lg bg-surface-container-high text-text-primary font-body-sm text-sm flex items-center justify-between border border-border-subtle">
+        <button type="button" class="theme-toggle-btn w-full py-2 px-3.5 rounded-lg bg-surface-container text-text-primary font-code-sm text-xs flex items-center justify-between border border-border-subtle">
             <span class="flex items-center gap-2">
-                <span class="material-symbols-outlined theme-icon text-[18px]">light_mode</span>
-                <span>Switch Theme Mode</span>
+                <span class="material-symbols-outlined theme-icon text-[16px]">light_mode</span>
+                <span>Switch Theme</span>
             </span>
-            <span class="font-code-sm text-xs text-text-muted">Light / Dark</span>
+            <span class="text-text-muted">Light / Dark</span>
         </button>
-        <a class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-sm font-semibold flex items-center justify-center gap-2 hover:bg-primary hover:text-surface transition-all shadow-md download-cv-btn" href="#" data-cv-download="true">
-            <span class="material-symbols-outlined text-[18px]">download</span>
+        <a class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-sm font-semibold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity download-cv-btn" href="#" data-cv-download="true">
             <span>Download CV</span>
+            <span class="material-symbols-outlined text-[16px]">north_east</span>
         </a>
-        <button onclick="copyEmailToClipboard('adejorotgold1@yahoo.com')" class="w-full py-2 px-4 rounded-lg bg-surface-container-high text-text-secondary hover:text-text-primary font-code-sm text-xs flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined text-[16px]">content_copy</span>
-            <span>Copy Email Address</span>
+        <button onclick="copyEmailToClipboard('adejorotgold1@yahoo.com')" class="w-full py-2 px-3.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary font-code-sm text-xs flex items-center justify-center gap-1.5 border border-border-subtle">
+            <span class="material-symbols-outlined text-[15px]">content_copy</span>
+            <span>adejorotgold1@yahoo.com</span>
         </button>
     </div>
 </div>

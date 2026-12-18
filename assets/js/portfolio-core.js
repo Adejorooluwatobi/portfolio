@@ -124,11 +124,11 @@ window.showToast = function(message) {
     if (!toast) {
         toast = document.createElement('div');
         toast.id = 'portfolio-toast';
-        toast.className = 'fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-high border border-border-accent text-on-surface shadow-2xl backdrop-blur-xl transition-all duration-300 transform translate-y-12 opacity-0 pointer-events-none font-code-sm text-code-sm';
+        toast.className = 'fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl machined-tile text-text-primary transition-all duration-300 transform translate-y-12 opacity-0 pointer-events-none font-code-sm text-xs';
         document.body.appendChild(toast);
     }
     toast.innerHTML = `
-        <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
         <span>${message}</span>
     `;
     toast.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
@@ -186,11 +186,11 @@ function initProjectFilters() {
         filterButtons.forEach(btn => {
             btn.onclick = () => {
                 filterButtons.forEach(b => {
-                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
-                    b.classList.add('bg-surface-container', 'text-on-surface-variant');
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'border-transparent');
+                    b.classList.add('bg-surface-card', 'text-text-secondary', 'border', 'border-border-subtle');
                 });
-                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
-                btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'border-transparent');
+                btn.classList.remove('bg-surface-card', 'text-text-secondary', 'border-border-subtle');
 
                 const filter = btn.getAttribute('data-filter');
 
@@ -229,7 +229,7 @@ function initContactForm() {
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.innerHTML = `
-                <span class="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
+                <span class="inline-block w-4 h-4 border-2 border-on-primary-container/25 border-t-on-primary-container rounded-full animate-spin"></span>
                 <span>Transmitting message...</span>
             `;
         }
@@ -379,37 +379,36 @@ window.openProjectModal = async function(projectId) {
         const image = window.PortfolioApi ? window.PortfolioApi.formatImageUrl(rawImage) : rawImage;
 
         modalContentContainer.innerHTML = `
-            <div class="relative w-full h-52 sm:h-72 bg-surface-container-high rounded-2xl overflow-hidden mb-6 flex items-center justify-center p-6 border border-border-subtle group">
-                <img src="${image}" alt="${title}" class="max-h-full max-w-full object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-card via-transparent to-transparent pointer-events-none"></div>
-                <span class="absolute top-4 left-4 font-label-badge text-xs px-3.5 py-1.5 rounded-full bg-surface-container-lowest/85 text-primary border border-primary/25 backdrop-blur-md shadow-sm">
+            <div class="relative w-full h-52 sm:h-72 bg-surface-container rounded-xl overflow-hidden mb-6 flex items-center justify-center p-6 border border-border-subtle group">
+                <img src="${image}" alt="${title}" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                <span class="status-pill absolute top-3.5 left-3.5 font-code-sm text-[11px] font-medium px-2.5 py-1 rounded-md">
                     ${category}
                 </span>
                 ${year ? `
-                    <span class="absolute top-4 right-4 font-code-sm text-xs px-3 py-1 rounded-full bg-surface-container-lowest/85 text-secondary border border-secondary/25 backdrop-blur-md shadow-sm">
+                    <span class="absolute top-3.5 right-3.5 font-code-sm text-[11px] px-2.5 py-1 rounded-md bg-surface-card/90 text-text-secondary border border-border-subtle">
                         ${year}
                     </span>
                 ` : ''}
             </div>
 
-            <div class="mb-3">
-                <h3 class="font-headline-lg text-xl sm:text-2xl text-text-primary font-bold leading-tight mb-2">${title}</h3>
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="font-code-sm text-xs text-primary flex items-center gap-1.5 bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                        <span class="material-symbols-outlined text-[15px]">verified</span>
+            <div class="mb-4">
+                <h3 class="font-headline-lg text-xl sm:text-2xl text-text-primary font-bold leading-tight mb-2.5">${title}</h3>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="status-pill font-code-sm text-[11px] flex items-center gap-1.5 px-2.5 py-1 rounded-md">
+                        <span class="material-symbols-outlined text-[14px]">verified</span>
                         <span>Client: ${client}</span>
                     </span>
                     ${year ? `
                         <span class="font-code-sm text-xs text-text-muted flex items-center gap-1">
-                            <span class="material-symbols-outlined text-[15px]">calendar_today</span>
+                            <span class="material-symbols-outlined text-[14px]">calendar_today</span>
                             <span>${year}</span>
                         </span>
                     ` : ''}
                 </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-surface-container-lowest/60 border border-border-subtle mb-6">
-                <h4 class="font-code-sm text-xs text-text-muted uppercase tracking-wider mb-2 font-semibold">System Architecture & Overview</h4>
+            <div class="p-4 rounded-xl bg-surface-container border border-border-subtle mb-6">
+                <h4 class="font-code-sm text-[11px] text-text-muted uppercase tracking-widest mb-2 font-semibold">System Architecture &amp; Overview</h4>
                 <p class="font-body-md text-sm text-text-secondary leading-relaxed">
                     ${formatRichText(summary)}
                 </p>
@@ -417,14 +416,14 @@ window.openProjectModal = async function(projectId) {
 
             ${highlights.length > 0 ? `
                 <div class="mb-6">
-                    <h4 class="font-headline-sm text-sm text-text-primary font-semibold mb-3 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
-                        <span>Key Highlights & Engineering Feats</span>
+                    <h4 class="font-code-sm text-[11px] text-text-muted uppercase tracking-widest font-semibold mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-[16px]">verified_user</span>
+                        <span>Key Highlights &amp; Engineering Feats</span>
                     </h4>
-                    <ul class="space-y-2.5">
+                    <ul class="space-y-2">
                         ${highlights.map(f => `
-                            <li class="flex items-start gap-2.5 font-body-sm text-sm text-text-secondary bg-surface-container/40 p-2.5 rounded-lg border border-border-subtle/50">
-                                <span class="material-symbols-outlined text-secondary text-[17px] shrink-0 mt-0.5">check_circle</span>
+                            <li class="flex items-start gap-2.5 font-body-sm text-sm text-text-secondary bg-surface-container p-3 rounded-lg border border-border-subtle">
+                                <span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">check_circle</span>
                                 <span class="leading-relaxed">${formatRichText(f)}</span>
                             </li>
                         `).join('')}
@@ -434,10 +433,10 @@ window.openProjectModal = async function(projectId) {
 
             ${techs.length > 0 ? `
                 <div class="mb-6">
-                    <h4 class="font-code-sm text-xs text-text-muted uppercase tracking-wider mb-2.5 font-semibold">Technologies & Infrastructure</h4>
-                    <div class="flex flex-wrap gap-2">
+                    <h4 class="font-code-sm text-[11px] text-text-muted uppercase tracking-widest mb-2.5 font-semibold">Technologies &amp; Infrastructure</h4>
+                    <div class="flex flex-wrap gap-1.5">
                         ${techs.map(s => `
-                            <span class="font-label-badge text-xs px-3 py-1 rounded-full bg-surface-container-high text-text-primary border border-border-subtle font-medium">${s}</span>
+                            <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">${s}</span>
                         `).join('')}
                     </div>
                 </div>
@@ -446,19 +445,19 @@ window.openProjectModal = async function(projectId) {
             <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-border-subtle mt-4">
                 <div class="flex flex-wrap items-center gap-2">
                     ${liveUrl ? `
-                        <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold flex items-center gap-1.5 hover:bg-primary hover:text-surface transition-all shadow-md">
+                        <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
                             <span>Inspect Live Deployment</span>
-                            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
                         </a>
                     ` : ''}
                     ${githubUrl ? `
-                        <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-surface-container-high text-text-primary font-code-sm text-xs font-medium flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors border border-border-subtle">
+                        <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-surface-container text-text-primary font-code-sm text-xs font-medium flex items-center gap-1.5 hover:border-border-strong transition-colors border border-border-subtle">
                             <span>View Source</span>
                             <span class="material-symbols-outlined text-[15px]">code</span>
                         </a>
                     ` : ''}
                 </div>
-                <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-headline-sm text-xs transition-colors border border-border-subtle">
+                <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary font-headline-sm text-xs transition-colors border border-border-subtle">
                     Close
                 </button>
             </div>
@@ -496,7 +495,7 @@ window.openAvatarModal = function() {
         imgEl.src = heroAvatar.src;
         imgEl.alt = heroAvatar.alt || 'Developer Portrait';
     } else if (imgEl) {
-        imgEl.src = 'assets/img/hero/oluwatobi-portrait.jpg';
+        imgEl.src = 'assets/img/parsonal-info/oluwatobi-img.jpg';
     }
 
     modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -567,48 +566,47 @@ window.openArticleModal = async function(idOrSlug) {
         const tags = article.tags || [];
         const tagsHtml = tags.map(t => {
             const name = typeof t === 'string' ? t : (t.tagName || t.name);
-            return `<span class="font-label-badge text-xs px-2.5 py-1 rounded bg-surface-container text-text-primary border border-border-subtle">${name}</span>`;
+            return `<span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">${name}</span>`;
         }).join('');
 
         const modalLinksHtml = (article.links && article.links.length > 0)
             ? article.links.map(l => `
-                <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold flex items-center gap-1.5 hover:bg-primary hover:text-surface transition-all shadow-md">
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
                     <span>${l.title || 'Open Article'}</span>
-                    <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+                    <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
                 </a>
             `).join('')
             : `
                 ${article.linkedinUrl ? `
-                    <a href="${article.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold flex items-center gap-1.5 hover:bg-primary hover:text-surface transition-all shadow-md">
+                    <a href="${article.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
                         <span>Read Full Article on LinkedIn</span>
-                        <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
                     </a>
                 ` : ''}
                 ${article.twitterUrl ? `
-                    <a href="${article.twitterUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-surface-container-high text-text-secondary hover:text-text-primary hover:bg-surface-container-highest font-headline-sm text-xs font-medium flex items-center gap-1.5 border border-border-subtle transition-all">
+                    <a href="${article.twitterUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-headline-sm text-xs font-medium flex items-center gap-1.5 border border-border-subtle transition-colors">
                         <span>Discussion on X</span>
-                        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                        <span class="material-symbols-outlined text-[15px]">open_in_new</span>
                     </a>
                 ` : ''}
             `;
 
         modalContentContainer.innerHTML = `
-            <div class="relative w-full h-56 sm:h-72 bg-surface-container-high rounded-xl overflow-hidden mb-6 flex items-center justify-center border border-border-subtle">
+            <div class="relative w-full h-56 sm:h-72 bg-surface-container rounded-xl overflow-hidden mb-6 flex items-center justify-center border border-border-subtle">
                 <img src="${image}" alt="${article.imageAlt || title}" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-card via-transparent to-transparent pointer-events-none"></div>
-                <span class="absolute top-4 left-4 font-label-badge text-xs px-3 py-1 rounded-full bg-surface-container-lowest/80 text-primary border border-primary/20 backdrop-blur-md">
+                <span class="status-pill absolute top-3.5 left-3.5 font-code-sm text-[11px] font-medium px-2.5 py-1 rounded-md">
                     ${category}
                 </span>
-                <span class="absolute top-4 right-4 font-code-sm text-xs px-3 py-1 rounded-full bg-surface-container-lowest/80 text-text-muted border border-border-subtle backdrop-blur-md">
+                <span class="absolute top-3.5 right-3.5 font-code-sm text-[11px] px-2.5 py-1 rounded-md bg-surface-card/90 text-text-secondary border border-border-subtle">
                     ${readTime}
                 </span>
             </div>
 
             <div class="flex items-center gap-2 font-code-sm text-xs text-text-muted mb-3">
-                <span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+                <span class="material-symbols-outlined text-[15px] text-primary">calendar_today</span>
                 <span>${dateStr}</span>
-                <span>•</span>
-                <span class="text-secondary font-medium">${publicationType}</span>
+                <span>·</span>
+                <span class="text-primary font-medium">${publicationType}</span>
             </div>
 
             <h3 class="font-headline-lg text-xl sm:text-2xl text-text-primary font-bold mb-4 leading-snug">
@@ -621,8 +619,8 @@ window.openArticleModal = async function(idOrSlug) {
 
             ${tagsHtml ? `
                 <div class="mb-6">
-                    <h4 class="font-code-sm text-xs text-text-muted uppercase tracking-wider mb-2">Core Technologies & Concepts</h4>
-                    <div class="flex flex-wrap gap-2">
+                    <h4 class="font-code-sm text-[11px] text-text-muted uppercase tracking-widest mb-2.5 font-semibold">Core Technologies &amp; Concepts</h4>
+                    <div class="flex flex-wrap gap-1.5">
                         ${tagsHtml}
                     </div>
                 </div>
@@ -632,7 +630,7 @@ window.openArticleModal = async function(idOrSlug) {
                 <div class="flex flex-wrap items-center gap-2">
                     ${modalLinksHtml}
                 </div>
-                <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-lg bg-surface-container-high text-text-secondary hover:text-text-primary font-headline-sm text-xs transition-colors">
+                <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary border border-border-subtle font-headline-sm text-xs transition-colors">
                     Close
                 </button>
             </div>
@@ -731,11 +729,11 @@ function updatePortfolioViewButtons(mode) {
     if (!btnGrid || !btnList) return;
 
     if (mode === 'list') {
-        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-primary bg-surface-card shadow-sm border border-border-subtle';
-        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
+        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all bg-primary-container text-on-primary-container';
+        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
     } else {
-        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-primary bg-surface-card shadow-sm border border-border-subtle';
-        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
+        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all bg-primary-container text-on-primary-container';
+        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
     }
 }
 
@@ -744,9 +742,9 @@ function renderProjectsMarkup(projects, mode) {
     if (!grid) return;
 
     if (mode === 'list') {
-        grid.className = 'flex flex-col gap-4';
+        grid.className = 'flex flex-col gap-3.5';
     } else {
-        grid.className = 'grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8';
+        grid.className = 'grid grid-cols-2 gap-3 sm:gap-5 lg:gap-6';
     }
 
     grid.innerHTML = projects.map(p => {
@@ -759,7 +757,7 @@ function renderProjectsMarkup(projects, mode) {
         if (mode === 'list') {
             const listTagsHtml = tags.slice(0, 4).map(t => {
                 const name = typeof t === 'string' ? t : t.tagName;
-                return `<span class="font-label-badge text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-primary border border-border-subtle">${name}</span>`;
+                return `<span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${name}</span>`;
             }).join('');
 
             const thumbHtml = projectImgUrl ?
@@ -767,16 +765,16 @@ function renderProjectsMarkup(projects, mode) {
                 `<span class="material-symbols-outlined text-[24px] text-primary">${p.iconKey || 'layers'}</span>`;
 
             return `
-                <div class="project-item ${categoryClasses} bg-surface-card rounded-2xl p-4 sm:p-5 backdrop-blur-xl border border-border-subtle shadow-md hover:border-primary/50 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-4 group" data-category="${categoryAttr}">
+                <div class="project-item ${categoryClasses} machined-tile machined-tile-hover rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 group" data-category="${categoryAttr}">
                     <div class="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-surface-container-high border border-border-subtle flex-shrink-0 flex items-center justify-center p-1">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-surface-container border border-border-subtle flex-shrink-0 flex items-center justify-center p-1">
                             ${thumbHtml}
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="font-label-badge text-[11px] px-2.5 py-0.5 rounded-full bg-surface-container-lowest/80 text-primary border border-primary/20">${mainCategory}</span>
+                                <span class="status-pill font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded">${mainCategory}</span>
                                 ${p.timeframe ? `<span class="font-code-sm text-[11px] text-text-muted">${p.timeframe}</span>` : ''}
-                                ${p.clientName ? `<span class="font-code-sm text-[11px] text-text-muted truncate max-w-[140px]">• ${p.clientName}</span>` : ''}
+                                ${p.clientName ? `<span class="font-code-sm text-[11px] text-text-muted truncate max-w-[140px]">· ${p.clientName}</span>` : ''}
                             </div>
                             <h3 class="font-headline-md text-base sm:text-lg text-text-primary font-bold truncate">${p.title}</h3>
                             <p class="font-body-sm text-xs sm:text-sm text-text-secondary line-clamp-1 sm:line-clamp-2 mt-0.5">
@@ -789,19 +787,19 @@ function renderProjectsMarkup(projects, mode) {
                     </div>
                     <div class="flex items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-border-subtle flex-shrink-0 justify-end">
                         ${p.hasCaseStudy ? `
-                            <button type="button" onclick="openProjectModal('${p.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:bg-primary hover:text-surface transition-all shadow-sm">
+                            <button type="button" onclick="openProjectModal('${p.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:opacity-90 transition-opacity">
                                 <span>Case Study</span>
-                                <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
                             </button>
                         ` : ''}
                         ${p.liveUrl ? `
-                            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-code-sm text-xs transition-colors border border-border-subtle" title="Inspect Live Deployment">
+                            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-xs transition-colors border border-border-subtle" title="Inspect Live Deployment">
                                 <span>Live</span>
-                                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                                <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
                             </a>
                         ` : ''}
                         ${p.githubUrl ? `
-                            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-code-sm text-xs transition-colors border border-border-subtle" title="Inspect Code Repository">
+                            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-xs transition-colors border border-border-subtle" title="Inspect Code Repository">
                                 <span>GitHub</span>
                                 <span class="material-symbols-outlined text-[14px]">code</span>
                             </a>
@@ -815,49 +813,48 @@ function renderProjectsMarkup(projects, mode) {
         const gridTags = tags.slice(0, 3);
         const tagsHtml = gridTags.map(t => {
             const name = typeof t === 'string' ? t : t.tagName;
-            return `<span class="font-label-badge text-[9px] sm:text-xs px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-surface-container text-text-primary border border-border-subtle">${name}</span>`;
+            return `<span class="font-code-sm text-[9px] sm:text-[11px] px-1.5 py-0.5 sm:px-2 sm:py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${name}</span>`;
         }).join('');
 
         const imageHtml = projectImgUrl ? 
-            `<img class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl" src="${projectImgUrl}" alt="${p.imageAlt || p.title}"/>` :
-            `<div class="w-10 h-10 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-primary-container/20 text-primary flex items-center justify-center border border-primary/20"><span class="material-symbols-outlined text-[22px] sm:text-[32px]">${p.iconKey || 'layers'}</span></div>`;
+            `<img class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" src="${projectImgUrl}" alt="${p.imageAlt || p.title}"/>` :
+            `<div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl bg-surface-card text-primary flex items-center justify-center border border-border-subtle"><span class="material-symbols-outlined text-[20px] sm:text-[28px]">${p.iconKey || 'layers'}</span></div>`;
 
         return `
-            <div class="project-item ${categoryClasses} bg-surface-card rounded-2xl overflow-hidden backdrop-blur-xl border border-border-subtle shadow-xl flex flex-col group hover:border-primary/50 transition-all duration-300" data-category="${categoryAttr}">
-                <div class="h-32 sm:h-48 md:h-64 overflow-hidden relative bg-surface-container-high flex items-center justify-center p-3 sm:p-6 md:p-8">
+            <div class="project-item ${categoryClasses} machined-tile machined-tile-hover rounded-2xl overflow-hidden flex flex-col group" data-category="${categoryAttr}">
+                <div class="h-32 sm:h-48 md:h-56 overflow-hidden relative bg-surface-container border-b border-border-subtle flex items-center justify-center pt-9 pb-3 px-3 sm:pt-11 sm:pb-6 sm:px-6 md:px-8">
                     ${imageHtml}
-                    <div class="absolute inset-0 bg-gradient-to-t from-surface-card via-transparent to-transparent pointer-events-none"></div>
-                    <span class="absolute top-2 left-2 sm:top-4 sm:left-4 font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-surface-container-lowest/80 text-primary border border-primary/20 backdrop-blur-md">${mainCategory}</span>
-                    <span class="absolute top-2 right-2 sm:top-4 sm:right-4 font-code-sm text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-surface-container-lowest/80 text-secondary border border-secondary/20 backdrop-blur-md hidden xs:inline-flex">${p.timeframe || ''}</span>
+                    <span class="status-pill absolute top-2 left-2 sm:top-3.5 sm:left-3.5 font-code-sm text-[9px] sm:text-[11px] px-2 py-0.5 rounded max-w-[calc(100%-1rem)] truncate">${mainCategory}</span>
+                    ${p.timeframe ? `<span class="absolute top-2 right-2 sm:top-3.5 sm:right-3.5 font-code-sm text-[9px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-card/90 text-text-secondary border border-border-subtle hidden xs:inline-flex">${p.timeframe}</span>` : ''}
                 </div>
-                <div class="p-3.5 sm:p-5 md:p-7 flex flex-col flex-grow">
+                <div class="p-3.5 sm:p-5 md:p-6 flex flex-col flex-grow">
                     <div class="flex items-center justify-between mb-1 sm:mb-2">
-                        <h2 class="font-headline-md text-xs sm:text-base md:text-xl text-text-primary font-bold line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] flex items-center">${p.title}</h2>
+                        <h2 class="font-headline-md text-xs sm:text-base md:text-lg text-text-primary font-bold line-clamp-2 min-h-[2rem] sm:min-h-[2.4rem] flex items-center">${p.title}</h2>
                     </div>
-                    <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary mb-2 sm:mb-5 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
+                    <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary mb-2.5 sm:mb-4 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
                         ${formatRichText(p.shortDescription || '')}
                     </p>
-                    <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-6">
+                    <div class="flex flex-wrap gap-1 sm:gap-1.5 mb-3 sm:mb-5">
                         ${tagsHtml}
                     </div>
                     <div class="mt-auto pt-2.5 sm:pt-4 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3 border-t border-border-subtle">
                         <div class="flex items-center gap-1 sm:gap-2">
                             ${p.hasCaseStudy ? `
-                                <button type="button" onclick="openProjectModal('${p.id}')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-[10px] sm:text-xs font-semibold hover:bg-primary hover:text-surface transition-all shadow-md">
+                                <button type="button" onclick="openProjectModal('${p.id}')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-[10px] sm:text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
                                     <span>Case Study</span>
-                                    <span class="material-symbols-outlined text-[13px] sm:text-[16px]">visibility</span>
+                                    <span class="material-symbols-outlined text-[12px] sm:text-[14px]">arrow_forward</span>
                                 </button>
                             ` : ''}
                             ${p.liveUrl ? `
-                                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-code-sm text-[10px] sm:text-xs transition-colors border border-border-subtle" title="Inspect Live Deployment">
+                                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-[10px] sm:text-xs transition-colors border border-border-subtle" title="Inspect Live Deployment">
                                     <span>Live</span>
-                                    <span class="material-symbols-outlined text-[12px] sm:text-[14px]">open_in_new</span>
+                                    <span class="material-symbols-outlined text-[12px] sm:text-[13px]">arrow_outward</span>
                                 </a>
                             ` : ''}
                             ${p.githubUrl ? `
-                                <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-code-sm text-[10px] sm:text-xs transition-colors border border-border-subtle" title="Inspect Code Repository">
+                                <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-[10px] sm:text-xs transition-colors border border-border-subtle" title="Inspect Code Repository">
                                     <span>GitHub</span>
-                                    <span class="material-symbols-outlined text-[12px] sm:text-[14px]">code</span>
+                                    <span class="material-symbols-outlined text-[12px] sm:text-[13px]">code</span>
                                 </a>
                             ` : ''}
                         </div>
@@ -879,17 +876,17 @@ async function hydratePortfolioPage() {
         const data = await window.PortfolioApi.getProjects();
         if (!data || !data.projects || !data.projects.length) {
             grid.innerHTML = `
-                <div class="col-span-1 lg:col-span-2 py-16 px-6 text-center bg-surface-card rounded-2xl border border-border-subtle shadow-xl">
-                    <div class="w-16 h-16 rounded-2xl bg-surface-container-high text-primary mx-auto mb-4 flex items-center justify-center border border-border-subtle">
-                        <span class="material-symbols-outlined text-[32px]">folder_open</span>
+                <div class="col-span-2 py-16 px-6 text-center machined-tile rounded-2xl">
+                    <div class="w-14 h-14 rounded-xl bg-surface-container text-primary mx-auto mb-4 flex items-center justify-center border border-border-subtle">
+                        <span class="material-symbols-outlined text-[28px]">folder_open</span>
                     </div>
                     <h3 class="font-headline-md text-xl text-text-primary font-bold mb-2">No Projects Published Yet</h3>
                     <p class="font-body-md text-sm text-text-secondary max-w-md mx-auto mb-6">
                         Projects and case studies are currently being curated. Check back shortly or explore my live repositories directly on GitHub.
                     </p>
-                    <a href="https://github.com/Adejorotgold1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:bg-primary hover:text-surface transition-all shadow-md">
+                    <a href="https://github.com/Adejorooluwatobi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:opacity-90 transition-opacity">
                         <span>Explore GitHub Profile</span>
-                        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                        <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
                     </a>
                 </div>
             `;
@@ -903,12 +900,11 @@ async function hydratePortfolioPage() {
         if (filterContainer && data.categories && Array.isArray(data.categories) && data.categories.length) {
             const extraCats = data.categories.filter(c => c.slug !== 'all' && c.slug !== '');
             let pillsHtml = `
-                <span class="font-code-sm text-xs text-text-muted mr-1">Filter:</span>
-                <button type="button" class="project-filter-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-code-sm text-xs font-semibold transition-all" data-filter="all">All</button>
+                <button type="button" class="project-filter-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-code-sm text-xs font-semibold transition-all border border-transparent" data-filter="all">All</button>
             `;
             extraCats.forEach(c => {
                 pillsHtml += `
-                    <button type="button" class="project-filter-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-code-sm text-xs transition-all border border-border-subtle" data-filter="${c.slug}">${c.label}</button>
+                    <button type="button" class="project-filter-btn px-3 py-1.5 rounded-lg bg-surface-card text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-xs transition-all border border-border-subtle" data-filter="${c.slug}">${c.label}</button>
                 `;
             });
             filterContainer.innerHTML = pillsHtml;
@@ -941,15 +937,15 @@ async function hydratePortfolioPage() {
     } catch (e) {
         console.warn('[Portfolio] Failed to load projects:', e.message);
         grid.innerHTML = `
-            <div class="col-span-1 lg:col-span-2 py-14 px-6 text-center bg-surface-card rounded-2xl border border-error/30 shadow-xl">
-                <div class="w-14 h-14 rounded-2xl bg-error/10 text-error mx-auto mb-4 flex items-center justify-center border border-error/20">
-                    <span class="material-symbols-outlined text-[28px]">cloud_off</span>
+            <div class="col-span-2 py-14 px-6 text-center machined-tile rounded-2xl border-error/30">
+                <div class="w-14 h-14 rounded-xl bg-error/10 text-error mx-auto mb-4 flex items-center justify-center border border-error/20">
+                    <span class="material-symbols-outlined text-[26px]">cloud_off</span>
                 </div>
                 <h3 class="font-headline-md text-lg text-text-primary font-bold mb-2">Unable to Connect to Cloud Backend</h3>
                 <p class="font-body-md text-sm text-text-secondary max-w-md mx-auto mb-5">
                     The backend server may be waking up from free-tier cold standby or temporarily unreachable.
                 </p>
-                <button type="button" onclick="hydratePortfolioPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-text-primary hover:bg-primary hover:text-surface border border-border-subtle font-headline-sm text-xs font-semibold transition-all">
+                <button type="button" onclick="hydratePortfolioPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container hover:opacity-90 font-headline-sm text-xs font-semibold transition-opacity">
                     <span class="material-symbols-outlined text-[16px]">refresh</span>
                     <span>Retry Connection</span>
                 </button>
@@ -966,11 +962,11 @@ function updateArticlesViewButtons(mode) {
     if (!btnGrid || !btnList) return;
 
     if (mode === 'list') {
-        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-primary bg-surface-card shadow-sm border border-border-subtle';
-        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
+        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all bg-primary-container text-on-primary-container';
+        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
     } else {
-        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-primary bg-surface-card shadow-sm border border-border-subtle';
-        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
+        btnGrid.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all bg-primary-container text-on-primary-container';
+        btnList.className = 'view-mode-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all text-text-muted hover:text-text-primary';
     }
 }
 
@@ -979,9 +975,9 @@ function renderArticlesMarkup(articles, mode) {
     if (!grid) return;
 
     if (mode === 'list') {
-        grid.className = 'flex flex-col gap-4';
+        grid.className = 'flex flex-col gap-3.5';
     } else {
-        grid.className = 'grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8';
+        grid.className = 'grid grid-cols-2 gap-3 sm:gap-5 lg:gap-6';
     }
 
     grid.innerHTML = articles.map(a => {
@@ -993,20 +989,20 @@ function renderArticlesMarkup(articles, mode) {
 
         const linksHtml = (a.links && a.links.length > 0)
             ? a.links.map(l => `
-                <a class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface-container text-text-primary hover:bg-surface-container-high hover:text-primary font-body-md text-xs font-medium transition-all border border-border-subtle" href="${l.url}" rel="noopener noreferrer" target="_blank">
+                <a class="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-[10px] sm:text-xs font-medium transition-colors border border-border-subtle" href="${l.url}" rel="noopener noreferrer" target="_blank">
                     <span>${l.title || 'Link'}</span>
-                    <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+                    <span class="material-symbols-outlined text-[12px] sm:text-[13px]">arrow_outward</span>
                 </a>
             `).join('')
             : `
                 ${a.linkedinUrl ? `
-                    <a class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface-container text-text-primary hover:bg-surface-container-high hover:text-primary font-body-md text-xs font-medium transition-all border border-border-subtle" href="${a.linkedinUrl}" rel="noopener noreferrer" target="_blank">
+                    <a class="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-[10px] sm:text-xs font-medium transition-colors border border-border-subtle" href="${a.linkedinUrl}" rel="noopener noreferrer" target="_blank">
                         <span>LinkedIn</span>
-                        <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[12px] sm:text-[13px]">arrow_outward</span>
                     </a>
                 ` : ''}
                 ${a.twitterUrl ? `
-                    <a class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container text-text-secondary hover:text-text-primary font-code-sm text-xs transition-colors border border-border-subtle" href="${a.twitterUrl}" rel="noopener noreferrer" target="_blank" title="Discussion">
+                    <a class="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:border-border-strong font-code-sm text-[10px] sm:text-xs transition-colors border border-border-subtle" href="${a.twitterUrl}" rel="noopener noreferrer" target="_blank" title="Discussion">
                         <span>X / Thread</span>
                     </a>
                 ` : ''}
@@ -1015,20 +1011,20 @@ function renderArticlesMarkup(articles, mode) {
         if (mode === 'list') {
             const listTagsHtml = tags.slice(0, 4).map(t => {
                 const name = typeof t === 'string' ? t : (t.tagName || t.name);
-                return `<span class="font-label-badge text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-primary border border-border-subtle">${name}</span>`;
+                return `<span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${name}</span>`;
             }).join('');
 
             return `
-                <article class="article-item bg-surface-card rounded-2xl p-4 sm:p-5 backdrop-blur-xl border border-border-subtle shadow-md hover:border-primary/50 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
+                <article class="article-item machined-tile machined-tile-hover rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                     <div class="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                        <div onclick="openArticleModal('${a.id}')" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-surface-container-high border border-border-subtle flex-shrink-0 cursor-pointer">
+                        <div onclick="openArticleModal('${a.id}')" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-surface-container border border-border-subtle flex-shrink-0 cursor-pointer">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${image}" alt="${a.imageAlt || a.title}"/>
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="font-label-badge text-[11px] px-2.5 py-0.5 rounded-full bg-surface-container-lowest/80 text-primary border border-primary/20">${a.category || 'Engineering'}</span>
+                                <span class="status-pill font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded">${a.category || 'Engineering'}</span>
                                 <span class="font-code-sm text-[11px] text-text-muted">${readTime}</span>
-                                <span class="font-code-sm text-[11px] text-text-muted">• ${dateStr}</span>
+                                <span class="font-code-sm text-[11px] text-text-muted">· ${dateStr}</span>
                             </div>
                             <h2 onclick="openArticleModal('${a.id}')" class="font-headline-md text-base sm:text-lg text-text-primary font-bold truncate cursor-pointer hover:text-primary transition-colors">
                                 ${a.title}
@@ -1042,9 +1038,9 @@ function renderArticlesMarkup(articles, mode) {
                         </div>
                     </div>
                     <div class="flex items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-border-subtle flex-shrink-0 justify-end">
-                        <button type="button" onclick="openArticleModal('${a.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:bg-primary hover:text-surface transition-all shadow-sm">
-                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                        <button type="button" onclick="openArticleModal('${a.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:opacity-90 transition-opacity">
                             <span>Details</span>
+                            <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
                         </button>
                         ${linksHtml}
                     </div>
@@ -1056,37 +1052,36 @@ function renderArticlesMarkup(articles, mode) {
         const gridTags = tags.slice(0, 3);
         const tagsHtml = gridTags.map(t => {
             const name = typeof t === 'string' ? t : (t.tagName || t.name);
-            return `<span class="font-label-badge text-[9px] sm:text-xs px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-surface-container text-text-primary border border-border-subtle">${name}</span>`;
+            return `<span class="font-code-sm text-[9px] sm:text-[11px] px-1.5 py-0.5 sm:px-2 sm:py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${name}</span>`;
         }).join('');
 
         return `
-            <article class="bg-surface-card rounded-2xl overflow-hidden backdrop-blur-xl border border-border-subtle shadow-xl flex flex-col group hover:border-primary/50 transition-all duration-300">
-                <div onclick="openArticleModal('${a.id}')" class="h-32 sm:h-44 md:h-60 overflow-hidden relative bg-surface-container-high cursor-pointer">
+            <article class="machined-tile machined-tile-hover rounded-2xl overflow-hidden flex flex-col group">
+                <div onclick="openArticleModal('${a.id}')" class="h-32 sm:h-44 md:h-56 overflow-hidden relative bg-surface-container border-b border-border-subtle cursor-pointer">
                     <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${image}" alt="${a.imageAlt || a.title}"/>
-                    <div class="absolute inset-0 bg-gradient-to-t from-surface-card via-transparent to-transparent pointer-events-none"></div>
-                    <span class="absolute top-2 left-2 sm:top-4 sm:left-4 font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-surface-container-lowest/80 text-primary border border-primary/20 backdrop-blur-md">${a.category || 'Engineering'}</span>
-                    <span class="absolute top-2 right-2 sm:top-4 sm:right-4 font-code-sm text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-surface-container-lowest/80 text-text-muted border border-border-subtle backdrop-blur-md hidden xs:inline-flex">${readTime}</span>
+                    <span class="status-pill absolute top-2 left-2 sm:top-3.5 sm:left-3.5 font-code-sm text-[9px] sm:text-[11px] px-2 py-0.5 rounded">${a.category || 'Engineering'}</span>
+                    <span class="absolute top-2 right-2 sm:top-3.5 sm:right-3.5 font-code-sm text-[9px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-card/90 text-text-secondary border border-border-subtle hidden xs:inline-flex">${readTime}</span>
                 </div>
-                <div class="p-3.5 sm:p-5 md:p-7 flex flex-col flex-grow">
+                <div class="p-3.5 sm:p-5 md:p-6 flex flex-col flex-grow">
                     <div class="flex items-center gap-1.5 font-code-sm text-[10px] sm:text-xs text-text-muted mb-1.5">
                         <span>${dateStr}</span>
-                        <span>•</span>
-                        <span class="text-secondary font-medium truncate max-w-[120px] sm:max-w-none">${a.publicationType || 'Software Development'}</span>
+                        <span>·</span>
+                        <span class="text-primary font-medium truncate max-w-[120px] sm:max-w-none">${a.publicationType || 'Technical Guide'}</span>
                     </div>
-                    <h2 onclick="openArticleModal('${a.id}')" class="font-headline-md text-xs sm:text-base md:text-xl text-text-primary font-bold mb-1.5 sm:mb-3 cursor-pointer hover:text-primary transition-colors line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] flex items-center">
+                    <h2 onclick="openArticleModal('${a.id}')" class="font-headline-md text-xs sm:text-base md:text-lg text-text-primary font-bold mb-1.5 sm:mb-2.5 cursor-pointer hover:text-primary transition-colors line-clamp-2 min-h-[2rem] sm:min-h-[2.4rem] flex items-center">
                         ${a.title}
                     </h2>
-                    <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary mb-2 sm:mb-6 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
+                    <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary mb-2.5 sm:mb-5 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
                         ${formatRichText(a.excerpt || '')}
                     </p>
-                    <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-6">
+                    <div class="flex flex-wrap gap-1 sm:gap-1.5 mb-3 sm:mb-5">
                         ${tagsHtml}
                     </div>
                     <div class="mt-auto pt-2.5 sm:pt-4 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3 border-t border-border-subtle">
                         <div class="flex items-center gap-1 sm:gap-2 flex-wrap">
-                            <button type="button" onclick="openArticleModal('${a.id}')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-surface-container-high text-text-primary hover:bg-primary-container hover:text-on-primary-container font-headline-sm text-[10px] sm:text-xs font-medium transition-all border border-border-subtle shadow-sm">
-                                <span class="material-symbols-outlined text-[13px] sm:text-[15px]">visibility</span>
+                            <button type="button" onclick="openArticleModal('${a.id}')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-[10px] sm:text-xs font-semibold hover:opacity-90 transition-opacity">
                                 <span>Details</span>
+                                <span class="material-symbols-outlined text-[12px] sm:text-[14px]">arrow_forward</span>
                             </button>
                             ${linksHtml}
                         </div>
@@ -1108,9 +1103,9 @@ async function hydrateArticlesPage() {
 
         if (!Array.isArray(articles) || !articles.length) {
             grid.innerHTML = `
-                <div class="col-span-1 lg:col-span-2 py-16 px-6 text-center bg-surface-card rounded-2xl border border-border-subtle shadow-xl">
-                    <div class="w-16 h-16 rounded-2xl bg-surface-container-high text-primary mx-auto mb-4 flex items-center justify-center border border-border-subtle">
-                        <span class="material-symbols-outlined text-[32px]">article</span>
+                <div class="col-span-2 py-16 px-6 text-center machined-tile rounded-2xl">
+                    <div class="w-14 h-14 rounded-xl bg-surface-container text-primary mx-auto mb-4 flex items-center justify-center border border-border-subtle">
+                        <span class="material-symbols-outlined text-[28px]">article</span>
                     </div>
                     <h3 class="font-headline-md text-xl text-text-primary font-bold mb-2">No Articles Published Yet</h3>
                     <p class="font-body-md text-sm text-text-secondary max-w-md mx-auto mb-6">
@@ -1151,15 +1146,15 @@ async function hydrateArticlesPage() {
     } catch (e) {
         console.warn('[Articles] Failed to load articles:', e.message);
         grid.innerHTML = `
-            <div class="col-span-1 lg:col-span-2 py-14 px-6 text-center bg-surface-card rounded-2xl border border-error/30 shadow-xl">
-                <div class="w-14 h-14 rounded-2xl bg-error/10 text-error mx-auto mb-4 flex items-center justify-center border border-error/20">
-                    <span class="material-symbols-outlined text-[28px]">cloud_off</span>
+            <div class="col-span-2 py-14 px-6 text-center machined-tile rounded-2xl border-error/30">
+                <div class="w-14 h-14 rounded-xl bg-error/10 text-error mx-auto mb-4 flex items-center justify-center border border-error/20">
+                    <span class="material-symbols-outlined text-[26px]">cloud_off</span>
                 </div>
                 <h3 class="font-headline-md text-lg text-text-primary font-bold mb-2">Unable to Connect to Cloud Backend</h3>
                 <p class="font-body-md text-sm text-text-secondary max-w-md mx-auto mb-5">
                     The backend server may be waking up from free-tier cold standby or temporarily unreachable.
                 </p>
-                <button type="button" onclick="hydrateArticlesPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-text-primary hover:bg-primary hover:text-surface border border-border-subtle font-headline-sm text-xs font-semibold transition-all">
+                <button type="button" onclick="hydrateArticlesPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container hover:opacity-90 font-headline-sm text-xs font-semibold transition-opacity">
                     <span class="material-symbols-outlined text-[16px]">refresh</span>
                     <span>Retry Connection</span>
                 </button>
@@ -1195,11 +1190,16 @@ async function hydrateResumePage() {
         // 1. Work Experience Timeline
         if (timeline && resume.experiences && resume.experiences.length) {
             timeline.innerHTML = resume.experiences.map((exp, idx) => {
-                const ringColor = idx === 0 ? 'bg-primary-container ring-4 ring-surface' : 'bg-secondary ring-4 ring-surface';
+                const dotColor = idx === 0
+                    ? 'bg-primary ring-4 ring-surface'
+                    : (idx === 1 ? 'bg-primary/70 ring-4 ring-surface' : 'bg-text-muted ring-4 ring-surface');
+                const dateBadgeClass = idx === 0
+                    ? 'status-pill font-code-sm text-[11px] font-medium px-2.5 py-0.5 rounded-md w-fit flex-shrink-0'
+                    : 'font-code-sm text-[11px] text-text-secondary px-2.5 py-0.5 rounded-md bg-surface-container border border-border-subtle w-fit flex-shrink-0';
                 const techs = exp.technologies || [];
                 const techsHtml = techs.map(t => {
                     const name = typeof t === 'string' ? t : t.name;
-                    return `<span class="font-label-badge text-xs px-2.5 py-0.5 rounded bg-surface-container text-text-muted border border-border-subtle">${name}</span>`;
+                    return `<span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${name}</span>`;
                 }).join('');
 
                 const jobTitle = exp.jobTitle || exp.roleTitle || 'Software Engineer';
@@ -1207,18 +1207,20 @@ async function hydrateResumePage() {
                 const desc = exp.description || exp.summaryDescription || '';
 
                 return `
-                    <div class="relative group">
-                        <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full ${ringColor}"></div>
-                        <div class="bg-surface-card rounded-2xl p-6 sm:p-7 backdrop-blur-xl border border-border-subtle hover:border-primary/40 transition-colors shadow-lg">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                <h3 class="font-headline-sm text-lg text-text-primary font-semibold">${jobTitle}</h3>
-                                <span class="font-code-sm text-xs text-secondary font-medium px-2.5 py-0.5 rounded bg-surface-container-high border border-border-subtle w-fit">${timeframe}</span>
+                    <div class="relative">
+                        <div class="absolute -left-[25px] sm:-left-[29px] top-6 w-2.5 h-2.5 rounded-full ${dotColor}"></div>
+                        <div class="machined-tile machined-tile-hover rounded-2xl p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="font-headline-sm text-base sm:text-lg text-text-primary font-semibold">${jobTitle}</h3>
+                                    <span class="font-code-sm text-xs text-text-muted block mt-0.5">${exp.companyName} · ${exp.employmentType || 'Full-Time'}</span>
+                                </div>
+                                <span class="${dateBadgeClass}">${timeframe}</span>
                             </div>
-                            <span class="font-code-sm text-xs text-primary block mb-3 font-medium">${exp.companyName} • ${exp.employmentType || 'Full-Time'}</span>
-                            <p class="font-body-md text-sm text-text-secondary leading-relaxed mb-4">
+                            <p class="font-body-md text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
                                 ${formatRichText(desc)}
                             </p>
-                            <div class="flex flex-wrap gap-2">
+                            <div class="flex flex-wrap gap-1.5">
                                 ${techsHtml}
                             </div>
                         </div>
@@ -1233,35 +1235,32 @@ async function hydrateResumePage() {
                 const allSkills = cat.skills || cat.items || [];
                 const primarySkills = allSkills.filter(s => s.proficiencyPercent != null && s.proficiencyPercent > 0 && s.isPrimary !== false);
                 const secondarySkills = allSkills.filter(s => s.proficiencyPercent == null || s.proficiencyPercent <= 0 || s.isPrimary === false);
-                const accentColor = cat.accentColorToken || 'primary';
                 const icon = cat.icon || cat.iconKey || 'terminal';
 
                 const secondaryHtml = secondarySkills.length ? `
-                    <div class="mt-6 pt-6 border-t border-border-subtle flex flex-wrap gap-1.5">
-                        ${secondarySkills.map(s => `<span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">${s.name}</span>`).join('')}
+                    <div class="mt-auto pt-4 mt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
+                        ${secondarySkills.map(s => `<span class="font-code-sm text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${s.name}</span>`).join('')}
                     </div>
                 ` : '';
 
                 return `
-                    <div class="bg-surface-card rounded-2xl p-6 backdrop-blur-xl border border-border-subtle hover:border-primary/40 transition-colors shadow-lg">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-${accentColor} border border-border-subtle">
-                                <span class="material-symbols-outlined text-[20px]">${icon}</span>
-                            </div>
+                    <div class="machined-tile machined-tile-hover rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
                             <div>
-                                <h3 class="font-headline-sm text-lg text-text-primary font-bold">${cat.title}</h3>
-                                <span class="font-code-sm text-xs text-text-muted">${cat.subtitle || 'Production Ecosystem'}</span>
+                                <h3 class="font-headline-sm text-sm sm:text-base text-text-primary font-semibold">${cat.title}</h3>
+                                <span class="font-code-sm text-[11px] text-text-muted">${cat.subtitle || 'Production Ecosystem'}</span>
                             </div>
+                            <span class="material-symbols-outlined text-[18px] text-primary">${icon}</span>
                         </div>
-                        <div class="space-y-4">
+                        <div class="space-y-3.5">
                             ${primarySkills.map(s => `
                                 <div>
-                                    <div class="flex justify-between font-code-sm text-xs text-text-secondary mb-1">
-                                        <span>${s.name}</span>
+                                    <div class="flex justify-between font-code-sm text-xs mb-1">
+                                        <span class="text-text-secondary">${s.name}</span>
                                         <span class="text-text-primary font-semibold">${s.proficiencyPercent}%</span>
                                     </div>
-                                    <div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: ${s.proficiencyPercent}%"></div>
+                                    <div class="h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary rounded-full" style="width: ${s.proficiencyPercent}%"></div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -1273,6 +1272,252 @@ async function hydrateResumePage() {
         }
     } catch (e) {
         console.debug('[Resume] Hydration deferred:', e.message);
+    }
+}
+
+/** Hydrate Home Page Track Record (top 3 roles from Resume API) */
+async function hydrateHomeTrackRecord() {
+    const listEl = document.getElementById('home-track-record-list');
+    if (!window.PortfolioApi || !listEl) return;
+
+    try {
+        const resume = await window.PortfolioApi.getResume();
+        if (!resume || !Array.isArray(resume.experiences) || !resume.experiences.length) return;
+
+        const topRoles = resume.experiences.slice(0, 3);
+        listEl.innerHTML = topRoles.map(exp => {
+            const jobTitle = exp.jobTitle || exp.roleTitle || 'Software Engineer';
+            const company = exp.companyName || 'Engineering Team';
+            const timeframe = exp.dateRange || exp.timeframe || '';
+            const typeLabel = exp.employmentType || 'Remote';
+            const rawDesc = (exp.description || exp.summaryDescription || '')
+                .replace(/\*\*/g, '')
+                .replace(/[`~*_\\]/g, '')
+                .replace(/^[\s•\-]+/gm, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            const shortSummary = rawDesc.length > 115 ? `${rawDesc.slice(0, 112).trim()}…` : rawDesc;
+
+            return `
+                <a href="resume#experience" class="px-5 sm:px-6 py-4 flex items-start justify-between gap-4 hover:bg-surface-container/50 transition-colors group">
+                    <div class="min-w-0">
+                        <h3 class="font-headline-sm text-sm text-text-primary font-semibold group-hover:text-primary transition-colors">
+                            ${company} <span class="text-text-muted font-normal">— ${jobTitle}</span>
+                        </h3>
+                        <p class="font-body-sm text-xs text-text-secondary mt-1 line-clamp-1">
+                            ${shortSummary}
+                        </p>
+                    </div>
+                    <div class="text-right flex-shrink-0 font-code-sm text-[11px]">
+                        <div class="text-text-secondary">${timeframe}</div>
+                        <div class="text-text-muted mt-0.5">${typeLabel}</div>
+                    </div>
+                </a>
+            `;
+        }).join('');
+    } catch (e) {
+        console.debug('[Home Track Record] Hydration deferred:', e.message);
+    }
+}
+
+/** Living Interactive System Architecture Display (Home Page Right Bento Tile) */
+function initSystemArchitectureDisplay() {
+    const widget = document.getElementById('arch-display-widget');
+    if (!widget || widget.dataset.archInit === '1') return;
+    widget.dataset.archInit = '1';
+
+    const stages = ['gateway', 'services', 'queue', 'rag'];
+    const nodeMap = {};
+    stages.forEach(s => {
+        const btn = widget.querySelector(`[data-arch-stage="${s}"]`);
+        if (btn) nodeMap[s] = btn;
+    });
+
+    const readoutEl = document.getElementById('arch-telemetry-readout');
+    const hintEl = document.getElementById('arch-stage-hint');
+    const resetBtn = document.getElementById('arch-reset-btn');
+    const burstBtn = document.getElementById('arch-burst-btn');
+    const traceEl = document.getElementById('arch-trace-ticker');
+    const traceBadgeEl = document.getElementById('arch-trace-badge');
+
+    const STAGE_SPECS = {
+        default: {
+            label: 'Click any node to inspect stage',
+            html: `
+                <span><strong class="text-primary font-semibold">15–85ms</strong> median</span>
+                <span class="opacity-40">·</span>
+                <span><strong class="text-primary font-semibold">80–90</strong> req/s</span>
+                <span class="opacity-40">·</span>
+                <span><strong class="text-primary font-semibold">0</strong> 5xx</span>
+            `
+        },
+        gateway: {
+            label: 'Locked: API Gateway (click again to resume)',
+            html: `
+                <span><strong class="text-tertiary font-semibold">Cloudflare WAF</strong></span>
+                <span class="opacity-40">·</span>
+                <span>Keycloak SSO/IAM</span>
+                <span class="opacity-40">·</span>
+                <span><strong class="text-primary font-semibold">600</strong> req/min</span>
+            `
+        },
+        services: {
+            label: 'Locked: .NET / FastAPI Services (click again to resume)',
+            html: `
+                <span><strong class="text-primary font-semibold">.NET 10</strong> · NestJS · FastAPI</span>
+                <span class="opacity-40">·</span>
+                <span>Redis <strong class="text-primary font-semibold">15–85ms</strong></span>
+            `
+        },
+        queue: {
+            label: 'Locked: RabbitMQ Event Bus (click again to resume)',
+            html: `
+                <span><strong class="text-primary font-semibold">RabbitMQ</strong> async PDF/DOCX &amp; OCR</span>
+                <span class="opacity-40">·</span>
+                <span>Zero blocking · Retries</span>
+            `
+        },
+        rag: {
+            label: 'Locked: RAG & OCR Pipeline (click again to resume)',
+            html: `
+                <span><strong class="text-tertiary font-semibold">Tesseract OCR</strong> · OpenSearch RAG</span>
+                <span class="opacity-40">·</span>
+                <span><strong class="text-primary font-semibold">1,500+</strong> legal docs</span>
+            `
+        }
+    };
+
+    const TRACE_EVENTS = [
+        'POST /api/phil/draft → <span class="text-primary">200 OK</span> · 28ms',
+        'PUB ocr.extract.pdf → <span class="text-primary">ACK</span> · 16ms',
+        'GET /api/retrieve/rag → <span class="text-primary">200 OK</span> · 43ms',
+        'GET /api/wallet/ledger → <span class="text-primary">200 OK</span> · 22ms',
+        'AUTH keycloak.verify → <span class="text-primary">200 OK</span> · 19ms'
+    ];
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let selectedStage = null;
+    let pulseIndex = 0;
+    let traceIndex = 0;
+    let burstActive = false;
+
+    function clearPulse() {
+        stages.forEach(s => nodeMap[s]?.classList.remove('is-pulse'));
+    }
+
+    function applyReadout(key) {
+        const spec = STAGE_SPECS[key] || STAGE_SPECS.default;
+        if (readoutEl) readoutEl.innerHTML = spec.html;
+        if (hintEl) hintEl.textContent = spec.label;
+        if (resetBtn) {
+            if (key === 'default') resetBtn.classList.add('hidden');
+            else resetBtn.classList.remove('hidden');
+        }
+    }
+
+    function selectStage(stageKey) {
+        if (selectedStage === stageKey) {
+            selectedStage = null;
+            stages.forEach(s => nodeMap[s]?.classList.remove('is-selected'));
+            applyReadout('default');
+            return;
+        }
+        selectedStage = stageKey;
+        clearPulse();
+        stages.forEach(s => {
+            if (!nodeMap[s]) return;
+            if (s === stageKey) nodeMap[s].classList.add('is-selected');
+            else nodeMap[s].classList.remove('is-selected');
+        });
+        applyReadout(stageKey);
+    }
+
+    stages.forEach(s => {
+        const btn = nodeMap[s];
+        if (!btn) return;
+        btn.addEventListener('click', () => selectStage(s));
+    });
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            selectedStage = null;
+            stages.forEach(s => nodeMap[s]?.classList.remove('is-selected'));
+            applyReadout('default');
+        });
+    }
+
+    // Auto-pulse through the 4 stages sequentially (paused while a stage is manually locked or during burst)
+    if (!prefersReducedMotion) {
+        setInterval(() => {
+            if (selectedStage || burstActive) return;
+            clearPulse();
+            const current = stages[pulseIndex % stages.length];
+            nodeMap[current]?.classList.add('is-pulse');
+            pulseIndex = (pulseIndex + 1) % stages.length;
+        }, 1800);
+    }
+
+    // Live trace console ticker
+    if (traceEl) {
+        setInterval(() => {
+            if (burstActive) return;
+            traceIndex = (traceIndex + 1) % TRACE_EVENTS.length;
+            traceEl.innerHTML = TRACE_EVENTS[traceIndex];
+            traceEl.classList.remove('arch-trace-enter');
+            void traceEl.offsetWidth;
+            traceEl.classList.add('arch-trace-enter');
+        }, 3200);
+    }
+
+    // Interactive k6 Burst Load Simulator
+    if (burstBtn) {
+        burstBtn.addEventListener('click', () => {
+            if (burstActive) return;
+            burstActive = true;
+            widget.classList.add('arch-is-burst');
+            burstBtn.classList.add('text-primary', 'border-border-accent');
+            if (traceBadgeEl) {
+                traceBadgeEl.textContent = 'burst active';
+                traceBadgeEl.classList.add('text-primary');
+            }
+            if (readoutEl) {
+                readoutEl.innerHTML = `
+                    <span><strong class="text-primary font-semibold">88 req/s</strong> burst</span>
+                    <span class="opacity-40">·</span>
+                    <span><strong class="text-tertiary font-semibold">31ms</strong> p50</span>
+                    <span class="opacity-40">·</span>
+                    <span><strong class="text-primary font-semibold">0</strong> 5xx</span>
+                `;
+            }
+            if (traceEl) {
+                traceEl.innerHTML = 'K6 BURST [88 rps] → <span class="text-primary">200 OK · 0 errors</span>';
+                traceEl.classList.remove('arch-trace-enter');
+                void traceEl.offsetWidth;
+                traceEl.classList.add('arch-trace-enter');
+            }
+
+            // Rapidly cascade highlight across all 4 pipeline stages
+            let step = 0;
+            const cascadeTimer = setInterval(() => {
+                clearPulse();
+                const stageKey = stages[step % stages.length];
+                nodeMap[stageKey]?.classList.add('is-pulse');
+                step++;
+            }, 300);
+
+            setTimeout(() => {
+                clearInterval(cascadeTimer);
+                clearPulse();
+                widget.classList.remove('arch-is-burst');
+                burstBtn.classList.remove('text-primary', 'border-border-accent');
+                if (traceBadgeEl) {
+                    traceBadgeEl.textContent = 'k6 verified';
+                    traceBadgeEl.classList.remove('text-primary');
+                }
+                burstActive = false;
+                applyReadout(selectedStage || 'default');
+            }, 2600);
+        });
     }
 }
 
@@ -1341,31 +1586,21 @@ async function hydrateHomePage() {
             const avatarUrl = profile.avatarImageUrl ? (window.PortfolioApi ? window.PortfolioApi.formatImageUrl(profile.avatarImageUrl) : profile.avatarImageUrl) : null;
             const heroAvatarEl = document.getElementById('hero-avatar');
             const heroFallbackEl = document.getElementById('hero-avatar-fallback');
-            if (heroAvatarEl) {
-                if (avatarUrl) {
-                    heroAvatarEl.src = avatarUrl;
-                    heroAvatarEl.style.display = 'block';
-                    if (heroFallbackEl) heroFallbackEl.style.display = 'none';
-                    if (profile.avatarAltText || profile.fullName) {
-                        heroAvatarEl.alt = profile.avatarAltText || `${profile.fullName} - Photo`;
-                    }
-                } else {
-                    heroAvatarEl.style.display = 'none';
-                    if (heroFallbackEl) heroFallbackEl.style.display = 'flex';
+            if (heroAvatarEl && avatarUrl) {
+                heroAvatarEl.src = avatarUrl;
+                heroAvatarEl.style.display = 'block';
+                if (heroFallbackEl) heroFallbackEl.style.display = 'none';
+                if (profile.avatarAltText || profile.fullName) {
+                    heroAvatarEl.alt = profile.avatarAltText || `${profile.fullName} - Photo`;
                 }
             }
 
             const sidebarAvatarEl = document.getElementById('sidebar-avatar');
             const sidebarFallbackEl = document.getElementById('sidebar-avatar-fallback');
-            if (sidebarAvatarEl) {
-                if (avatarUrl) {
-                    sidebarAvatarEl.src = avatarUrl;
-                    sidebarAvatarEl.style.display = 'block';
-                    if (sidebarFallbackEl) sidebarFallbackEl.style.display = 'none';
-                } else {
-                    sidebarAvatarEl.style.display = 'none';
-                    if (sidebarFallbackEl) sidebarFallbackEl.style.display = 'flex';
-                }
+            if (sidebarAvatarEl && avatarUrl) {
+                sidebarAvatarEl.src = avatarUrl;
+                sidebarAvatarEl.style.display = 'block';
+                if (sidebarFallbackEl) sidebarFallbackEl.style.display = 'none';
             }
             if (profile.locationDisplay || profile.location) {
                 const locEl = document.getElementById('hero-developer-location');
@@ -1390,46 +1625,27 @@ async function hydrateHomePage() {
                 if (projEl) projEl.innerHTML = `${profile.projectsCompleted}+ <span class="font-code-sm text-xs text-text-secondary font-normal">Projects</span>`;
             }
 
-            // 3. What I Do (Core Competencies)
+            // 3. Core Capabilities (Flush 2x2 Machined Hairline Matrix)
             if (profile.disciplineCards && Array.isArray(profile.disciplineCards) && profile.disciplineCards.length > 0) {
                 const compContainer = document.getElementById('competencies-container');
                 if (compContainer) {
-                    const fallbackAccents = [
-                        { border: 'hover:border-primary/40', iconBox: 'bg-primary-container/20 text-primary border-primary/20' },
-                        { border: 'hover:border-secondary/40', iconBox: 'bg-secondary/15 text-secondary border-secondary/20' },
-                        { border: 'hover:border-tertiary/40', iconBox: 'bg-tertiary-container/40 text-tertiary border-tertiary/20' },
-                        { border: 'hover:border-primary/40', iconBox: 'bg-primary-container/20 text-primary border-primary/20' }
-                    ];
-
-                    compContainer.innerHTML = profile.disciplineCards.map((card, idx) => {
-                        const accent = fallbackAccents[idx % fallbackAccents.length];
-                        const customColor = card.accentColor || null;
-                        const iconBoxStyle = customColor ? `style="background-color: ${customColor}22; color: ${customColor}; border-color: ${customColor}44;"` : '';
-                        const iconBoxClass = customColor ? 'w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center border shadow-sm flex-shrink-0' : `w-9 h-9 sm:w-12 sm:h-12 rounded-xl ${accent.iconBox} flex items-center justify-center border flex-shrink-0`;
-                        const cardHoverAttrs = customColor ? `style="--card-accent: ${customColor};" onmouseenter="this.style.borderColor='${customColor}66'" onmouseleave="this.style.borderColor=''"` : '';
-                        const cardBorderClass = customColor ? 'hover:shadow-lg' : accent.border;
+                    const cards = profile.disciplineCards.slice(0, 4);
+                    const total = cards.length;
+                    compContainer.innerHTML = cards.map((card, idx) => {
+                        const isLeftCol = idx % 2 === 0;
+                        const isNotLastRow = idx < total - (total % 2 === 0 ? 2 : 1);
+                        const borderClasses = `${isLeftCol ? 'border-r' : ''} ${isNotLastRow ? 'border-b' : ''} border-border-subtle`;
 
                         const rawTags = card.tags || [];
-                        const tagsHtml = rawTags.map(t => {
+                        const tagsHtml = rawTags.slice(0, 5).map(t => {
                             const tagName = typeof t === 'string' ? t : (t.tagName || '');
-                            return `<span class="font-label-badge text-[10px] sm:text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-full bg-surface-container-high text-on-surface border border-border-subtle">${tagName}</span>`;
+                            return `<span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${tagName}</span>`;
                         }).join('');
 
                         return `
-                            <div class="bg-surface-card rounded-2xl p-3.5 sm:p-6 md:p-8 backdrop-blur-xl border border-border-subtle relative overflow-hidden group ${cardBorderClass} transition-all duration-300 flex flex-col justify-between" ${cardHoverAttrs}>
-                                <div>
-                                    <div class="flex items-start justify-between mb-3 sm:mb-6">
-                                        <div class="${iconBoxClass}" ${iconBoxStyle}>
-                                            <span class="material-symbols-outlined text-[20px] sm:text-[28px]">${card.icon || 'palette'}</span>
-                                        </div>
-                                        <span class="font-code-sm text-[10px] sm:text-xs text-text-muted truncate ml-1">${card.indexTag || ''}</span>
-                                    </div>
-                                    <h3 class="font-headline-md text-sm sm:text-lg md:text-xl text-text-primary font-semibold mb-1.5 sm:mb-3 line-clamp-2 min-h-[2.2rem] sm:min-h-[2.8rem] flex items-center">${card.title}</h3>
-                                    <p class="font-body-md text-[11px] sm:text-xs md:text-sm text-text-secondary leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">
-                                        ${formatRichText(card.description || '')}
-                                    </p>
-                                </div>
-                                <div class="flex flex-wrap gap-1 sm:gap-2 mt-auto">
+                            <div class="p-4 sm:p-5 ${borderClasses} flex flex-col justify-between">
+                                <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">${card.title}</h3>
+                                <div class="flex flex-wrap gap-1.5">
                                     ${tagsHtml}
                                 </div>
                             </div>
@@ -1475,6 +1691,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndThemeListeners();
     initProjectFilters();
     initContactForm();
+    initSystemArchitectureDisplay();
 
     // Trigger page-specific hydrations (instant 0ms if cached by SWR/Prefetch)
     hydrateContactPage();
@@ -1482,6 +1699,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hydrateArticlesPage();
     hydrateResumePage();
     hydrateHomePage();
+    hydrateHomeTrackRecord();
 
     // SWR Live Update Listener: seamlessly refresh UI if background revalidation detects changed data
     window.addEventListener('portfolio:data-updated', (event) => {
@@ -1492,6 +1710,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hydrateArticlesPage();
         } else if (ep === '/Resume') {
             hydrateResumePage();
+            hydrateHomeTrackRecord();
         } else if (ep === '/Profile' || ep === '/Profile/hero') {
             hydrateHomePage();
         } else if (ep === '/Contact/info') {
