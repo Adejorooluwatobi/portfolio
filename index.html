@@ -136,8 +136,8 @@
                 <div class="lg:col-span-3 machined-tile machined-tile-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-3.5">
                     <!-- Strict 1:1 Square Passport Photo Container -->
                     <div class="relative w-full max-w-[230px] sm:max-w-[245px] lg:max-w-full aspect-square rounded-xl overflow-hidden border border-border-subtle bg-surface-container group cursor-pointer" onclick="openAvatarModal()" title="Click to view full portrait">
-                        <img id="hero-avatar" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro — Senior Software Engineer" onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback')?.style.setProperty('display', 'flex', 'important');"/>
-                        <div id="hero-avatar-fallback" style="display: none;" class="w-full h-full bg-surface-container flex items-center justify-center text-text-primary font-code-md text-4xl font-bold tracking-wider select-none">
+                        <img id="hero-avatar" style="display: none;" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Oluwatobi Adejoro — Senior Software Engineer" onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback')?.style.setProperty('display', 'flex', 'important');"/>
+                        <div id="hero-avatar-fallback" class="w-full h-full bg-surface-container flex items-center justify-center text-text-primary font-code-md text-4xl font-bold tracking-wider select-none">
                             OA
                         </div>
 
@@ -403,7 +403,7 @@
                 <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
             <div class="w-64 h-64 sm:w-72 sm:h-72 aspect-square rounded-xl overflow-hidden border border-border-subtle mb-4 mt-2 flex items-center justify-center bg-surface-container">
-                <img id="avatar-lightbox-img" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro Portrait" class="w-full h-full object-cover object-top" />
+                <img id="avatar-lightbox-img" alt="Oluwatobi Adejoro Portrait" class="w-full h-full object-cover object-center" />
             </div>
             <h3 id="avatar-lightbox-name" class="font-headline-md text-lg sm:text-xl text-text-primary font-bold">Oluwatobi Adejoro</h3>
             <p id="avatar-lightbox-title" class="font-code-sm text-xs text-text-secondary mt-1">Senior Software Engineer · Distributed Systems &amp; Applied AI</p>
