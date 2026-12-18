@@ -521,6 +521,112 @@ window.closeAvatarModal = function() {
     document.body.style.overflow = '';
 };
 
+// 6b. Core Capability ("What I Do") Detail Modal
+window._loadedDisciplines = [
+    {
+        indexTag: '01 // BACKEND',
+        icon: 'dns',
+        title: 'Backend & Distributed Systems',
+        description: 'Architecting high-throughput APIs and event-driven microservices in ASP.NET Core (.NET 8/10), NestJS, Express, and Python (FastAPI) with Clean Architecture, DDD, Redis caching, and RabbitMQ queues.',
+        tags: ['ASP.NET Core', 'NestJS', 'FastAPI', 'RabbitMQ', 'Redis', 'PostgreSQL']
+    },
+    {
+        indexTag: '02 // APPLIED AI',
+        icon: 'psychology',
+        title: 'Applied AI & Document Tech',
+        description: 'Engineering production Retrieval-Augmented Generation (RAG) search, resilient LLM API orchestration with retry/rate-limit handling, and asynchronous OCR & document processing pipelines.',
+        tags: ['RAG Search', 'LLM APIs', 'OCR / Tesseract', 'LibreOffice', 'OpenSearch']
+    },
+    {
+        indexTag: '03 // FRONTEND',
+        icon: 'web',
+        title: 'Full-Stack & Frontend UI',
+        description: 'Shipping multi-tenant SaaS portals, real-time WebSocket chat and scheduling workflows, and responsive, accessible interfaces built with Angular, React, Next.js, and Tailwind CSS.',
+        tags: ['Angular', 'React / Next.js', 'TypeScript', 'Tailwind CSS', 'WebSockets']
+    },
+    {
+        indexTag: '04 // CLOUD & SEC',
+        icon: 'cloud_done',
+        title: 'Cloud, DevOps & Security',
+        description: 'Deploying Docker & Kubernetes workloads across Azure, GCP, and AWS—hardened with Keycloak IAM, Cloudflare WAF, automated CI/CD, and k6/xUnit/Jest test suites.',
+        tags: ['Azure / GCP', 'Docker & K8s', 'Keycloak IAM', 'Cloudflare WAF', 'CI/CD']
+    }
+];
+
+window.openCompetencyModal = function(index) {
+    const modal = document.getElementById('competency-detail-modal');
+    const cardEl = document.getElementById('competency-modal-card');
+    const contentEl = document.getElementById('competency-modal-content');
+    const item = window._loadedDisciplines && window._loadedDisciplines[index];
+    if (!modal || !contentEl || !item) return;
+
+    const indexTag = item.indexTag || `0${index + 1} // CAPABILITY`;
+    const icon = item.icon || 'layers';
+    const rawTags = item.tags || [];
+    const tagsHtml = rawTags.map(t => {
+        const tagName = typeof t === 'string' ? t : (t.tagName || t.name || '');
+        return `<span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-text-secondary border border-border-subtle">${tagName}</span>`;
+    }).join('');
+
+    contentEl.innerHTML = `
+        <div class="pr-8 mb-4">
+            <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-lg bg-surface-container border border-border-subtle flex items-center justify-center text-primary flex-shrink-0">
+                    <span class="material-symbols-outlined text-[19px]">${icon}</span>
+                </div>
+                <span class="status-pill font-code-sm text-[11px] uppercase tracking-wider font-medium px-2.5 py-0.5 rounded-md">${indexTag}</span>
+            </div>
+            <h3 class="font-headline-lg text-lg sm:text-xl text-text-primary font-bold leading-snug">${item.title || 'Core Capability'}</h3>
+        </div>
+
+        <div class="p-4 rounded-xl bg-surface-container border border-border-subtle mb-5">
+            <p class="font-body-md text-sm text-text-secondary leading-relaxed">
+                ${formatRichText(item.description || 'Production engineering capability delivered across distributed backend and full-stack systems.')}
+            </p>
+        </div>
+
+        ${tagsHtml ? `
+            <div class="mb-6">
+                <span class="block font-code-sm text-[10px] text-text-muted uppercase tracking-widest mb-2.5">Technologies &amp; Stack</span>
+                <div class="flex flex-wrap gap-1.5">
+                    ${tagsHtml}
+                </div>
+            </div>
+        ` : ''}
+
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-border-subtle">
+            <a href="portfolio" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-xs font-semibold hover:opacity-90 transition-opacity">
+                <span>Explore Works</span>
+                <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" onclick="closeCompetencyModal()" class="px-4 py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary border border-border-subtle font-headline-sm text-xs transition-colors">
+                Close
+            </button>
+        </div>
+    `;
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    if (cardEl) {
+        cardEl.classList.remove('scale-95');
+        cardEl.classList.add('scale-100');
+    }
+    document.body.style.overflow = 'hidden';
+};
+
+window.closeCompetencyModal = function() {
+    const modal = document.getElementById('competency-detail-modal');
+    const cardEl = document.getElementById('competency-modal-card');
+    if (!modal) return;
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100');
+    if (cardEl) {
+        cardEl.classList.remove('scale-100');
+        cardEl.classList.add('scale-95');
+    }
+    document.body.style.overflow = '';
+};
+
 // In-memory articles cache populated dynamically from API
 window._loadedArticles = [];
 
@@ -1553,6 +1659,14 @@ async function hydrateHomePage() {
                 const be = document.getElementById('hero-bio-backend');
                 if (be) be.innerHTML = formatRichText(hero.bioBackend);
             }
+            if (hero.primaryCtaUrl) {
+                const pCta = document.getElementById('hero-primary-cta');
+                if (pCta) pCta.setAttribute('href', hero.primaryCtaUrl);
+            }
+            if (hero.secondaryCtaUrl) {
+                const sCta = document.getElementById('hero-secondary-cta');
+                if (sCta) sCta.setAttribute('href', hero.secondaryCtaUrl);
+            }
         }
 
         if (profile) {
@@ -1618,62 +1732,64 @@ async function hydrateHomePage() {
             // 2. Metrics counters
             if (profile.yearsExperience) {
                 const expEl = document.getElementById('metric-years-experience');
-                if (expEl) expEl.innerHTML = `${profile.yearsExperience}+ <span class="font-code-sm text-xs text-text-secondary font-normal">Years</span>`;
+                if (expEl) expEl.innerHTML = `${profile.yearsExperience}+ <span class="text-text-muted font-normal">Yrs</span>`;
             }
             if (profile.projectsCompleted) {
                 const projEl = document.getElementById('metric-projects-completed');
-                if (projEl) projEl.innerHTML = `${profile.projectsCompleted}+ <span class="font-code-sm text-xs text-text-secondary font-normal">Projects</span>`;
+                if (projEl) projEl.innerHTML = `${profile.projectsCompleted}+ <span class="text-text-muted font-normal">Systems</span>`;
             }
 
-            // 3. Core Capabilities (Flush 2x2 Machined Hairline Matrix)
+            // 3. Core Capabilities (Clickable Flush 2x2 Machined Hairline Matrix)
             if (profile.disciplineCards && Array.isArray(profile.disciplineCards) && profile.disciplineCards.length > 0) {
                 const compContainer = document.getElementById('competencies-container');
                 if (compContainer) {
                     const cards = profile.disciplineCards.slice(0, 4);
+                    window._loadedDisciplines = cards;
                     const total = cards.length;
                     compContainer.innerHTML = cards.map((card, idx) => {
                         const isLeftCol = idx % 2 === 0;
                         const isNotLastRow = idx < total - (total % 2 === 0 ? 2 : 1);
                         const borderClasses = `${isLeftCol ? 'border-r' : ''} ${isNotLastRow ? 'border-b' : ''} border-border-subtle`;
+                        const indexLabel = card.indexTag || `0${idx + 1} // STACK`;
 
                         const rawTags = card.tags || [];
-                        const tagsHtml = rawTags.slice(0, 5).map(t => {
+                        const tagsHtml = rawTags.slice(0, 4).map(t => {
                             const tagName = typeof t === 'string' ? t : (t.tagName || '');
                             return `<span class="font-code-sm text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-surface-container text-text-secondary border border-border-subtle">${tagName}</span>`;
                         }).join('');
 
                         return `
-                            <div class="p-4 sm:p-5 ${borderClasses} flex flex-col justify-between">
-                                <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold mb-3">${card.title}</h3>
+                            <button type="button" onclick="openCompetencyModal(${idx})" class="p-4 sm:p-5 ${borderClasses} flex flex-col justify-between text-left hover:bg-surface-container/50 transition-colors group">
+                                <div class="w-full">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="font-code-sm text-[10px] text-text-muted uppercase tracking-wider truncate">${indexLabel}</span>
+                                        <span class="font-code-sm text-[11px] text-text-muted group-hover:text-primary transition-colors flex-shrink-0">↗</span>
+                                    </div>
+                                    <h3 class="font-headline-sm text-xs sm:text-sm text-text-primary font-semibold group-hover:text-primary transition-colors mb-3">${card.title}</h3>
+                                </div>
                                 <div class="flex flex-wrap gap-1.5">
                                     ${tagsHtml}
                                 </div>
-                            </div>
+                            </button>
                         `;
                     }).join('');
                 }
             }
 
-            // 4. Architecture & Code Philosophy Badges
+            // 4. Architecture & Code Philosophy (Flush 3-Column Machined Strip)
             if (profile.philosophyCards && Array.isArray(profile.philosophyCards) && profile.philosophyCards.length > 0) {
                 const philContainer = document.getElementById('philosophy-cards-container');
                 if (philContainer) {
-                    const fallbackColors = ['#8b5cf6', '#10b981', '#0ea5e9'];
-                    philContainer.innerHTML = profile.philosophyCards.map((card, idx) => {
-                        const accentColor = card.accentColor || fallbackColors[idx % fallbackColors.length];
-                        return `
-                            <div class="bg-surface-card rounded-xl p-5 border border-border-subtle shadow-sm transition-all duration-200 group"
-                                 onmouseenter="this.style.borderColor='${accentColor}80'; this.style.boxShadow='0 10px 25px -5px ${accentColor}20';"
-                                 onmouseleave="this.style.borderColor=''; this.style.boxShadow='';">
-                                <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform"
-                                     style="background-color: ${accentColor}1a; color: ${accentColor}; border: 1px solid ${accentColor}33;">
-                                    <span class="material-symbols-outlined text-[22px]">${card.icon || 'speed'}</span>
-                                </div>
-                                <h3 class="font-headline-sm text-base text-text-primary font-semibold mb-1">${card.title || ''}</h3>
-                                <p class="font-body-sm text-xs text-text-muted leading-relaxed">${formatRichText(card.description || '')}</p>
+                    const cards = profile.philosophyCards.slice(0, 3);
+                    philContainer.innerHTML = cards.map(card => `
+                        <div class="p-5 sm:p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-[18px] text-primary">${card.icon || 'speed'}</span>
+                                <h3 class="font-headline-sm text-sm text-text-primary font-semibold">${card.title || ''}</h3>
                             </div>
-                        `;
-                    }).join('');
+                            <p class="font-body-sm text-xs text-text-secondary leading-relaxed">${formatRichText(card.description || '')}</p>
+                        </div>
+                    `).join('');
                 }
             }
         }
@@ -1747,6 +1863,7 @@ document.addEventListener('DOMContentLoaded', () => {
             closeProjectModal();
             closeArticleModal();
             closeAvatarModal();
+            closeCompetencyModal();
             const drawer = document.getElementById('mobile-menu-drawer');
             const backdrop = document.getElementById('mobile-menu-backdrop');
             if (drawer) drawer.classList.add('translate-x-full');
