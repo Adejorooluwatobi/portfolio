@@ -99,7 +99,7 @@
                             <span id="hero-badge-text" class="font-code-sm text-[11px] uppercase tracking-wider font-medium truncate">Senior Software Engineer // Applied AI</span>
                         </div>
 
-                        <h1 id="hero-headline" class="font-headline-lg text-[28px] sm:text-[34px] xl:text-[38px] text-text-primary font-bold tracking-tight leading-[1.12] mb-4">
+                        <h1 id="hero-headline" class="font-headline-lg text-[26px] sm:text-[30px] xl:text-[32px] text-text-primary font-bold tracking-tight leading-[1.15] mb-3.5">
                             Distributed Systems &amp; Applied AI Platforms.
                         </h1>
 
@@ -132,22 +132,25 @@
                     </div>
                 </div>
 
-                <!-- Center Tile (3 cols): Full-Bleed Portrait with Overlaid Bottom Location -->
-                <div class="lg:col-span-3 machined-tile machined-tile-hover rounded-2xl overflow-hidden relative min-h-[300px] sm:min-h-[340px] lg:min-h-0 group cursor-pointer bg-surface-container" onclick="openAvatarModal()" title="Click to view full portrait">
-                    <img id="hero-avatar" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro — Senior Software Engineer" onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback')?.style.setProperty('display', 'flex', 'important');"/>
-                    <div id="hero-avatar-fallback" style="display: none;" class="w-full h-full min-h-[300px] bg-surface-container flex items-center justify-center text-text-primary font-code-md text-4xl font-bold tracking-wider select-none">
-                        OA
+                <!-- Center Tile (3 cols): 1:1 Square Passport Portrait Frame + Clean Location Bar -->
+                <div class="lg:col-span-3 machined-tile machined-tile-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-3.5">
+                    <!-- Strict 1:1 Square Passport Photo Container -->
+                    <div class="relative w-full max-w-[230px] sm:max-w-[245px] lg:max-w-full aspect-square rounded-xl overflow-hidden border border-border-subtle bg-surface-container group cursor-pointer" onclick="openAvatarModal()" title="Click to view full portrait">
+                        <img id="hero-avatar" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro — Senior Software Engineer" onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback')?.style.setProperty('display', 'flex', 'important');"/>
+                        <div id="hero-avatar-fallback" style="display: none;" class="w-full h-full bg-surface-container flex items-center justify-center text-text-primary font-code-md text-4xl font-bold tracking-wider select-none">
+                            OA
+                        </div>
+
+                        <!-- Subtle Hover Zoom Cue -->
+                        <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-lg bg-black/55 text-white border border-white/15 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            <span class="material-symbols-outlined text-[15px]">zoom_in</span>
+                        </div>
                     </div>
 
-                    <!-- Subtle Hover Zoom Cue -->
-                    <div class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-black/50 text-white border border-white/15 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        <span class="material-symbols-outlined text-[16px]">zoom_in</span>
-                    </div>
-
-                    <!-- Overlaid Location Caption Inside Bottom Edge -->
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-10 pb-3.5 px-4 flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] flex-shrink-0"></span>
-                        <span id="hero-developer-location" class="font-code-sm text-[11px] sm:text-xs text-white/95 tracking-tight truncate">Lagos, NG · Open to Global Remote</span>
+                    <!-- Clean Theme-Aware Location Footer Below Square Frame -->
+                    <div class="w-full max-w-[230px] sm:max-w-[245px] lg:max-w-full flex items-center justify-center gap-2 pt-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+                        <span id="hero-developer-location" class="font-code-sm text-[11px] text-text-secondary tracking-tight truncate">Lagos, NG · Open to Global Remote</span>
                     </div>
                 </div>
 
@@ -399,7 +402,7 @@
             <button type="button" onclick="closeAvatarModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-border-subtle" aria-label="Close Portrait">
                 <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
-            <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-xl overflow-hidden border border-border-subtle mb-4 mt-2 flex items-center justify-center bg-surface-container">
+            <div class="w-64 h-64 sm:w-72 sm:h-72 aspect-square rounded-xl overflow-hidden border border-border-subtle mb-4 mt-2 flex items-center justify-center bg-surface-container">
                 <img id="avatar-lightbox-img" src="assets/img/parsonal-info/oluwatobi-img.jpg" alt="Oluwatobi Adejoro Portrait" class="w-full h-full object-cover object-top" />
             </div>
             <h3 id="avatar-lightbox-name" class="font-headline-md text-lg sm:text-xl text-text-primary font-bold">Oluwatobi Adejoro</h3>
